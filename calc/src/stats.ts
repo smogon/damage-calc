@@ -102,10 +102,6 @@ export const Stats = new (class {
     return (ev - 1) * (ev - 1) + 1;
   }
 
-  StatEXPToEv(statexp: number) {
-    return Math.floor((Math.sqrt(statexp - 1) + 1) / 4) * 4;
-  }
-
   DVsToIVs(dvs: Readonly<Partial<StatsTable>>) {
     const ivs: Partial<StatsTable> = {};
     let dv: StatID;
