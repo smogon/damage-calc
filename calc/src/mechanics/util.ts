@@ -180,22 +180,33 @@ export function checkTeraformZero(pokemon: Pokemon, field: Field) {
 
 export function checkForecast(pokemon: Pokemon, weather?: Weather) {
   if (pokemon.hasAbility('Forecast') && pokemon.named('Castform')) {
+    let id: ID;
     switch (weather) {
     case 'Sun':
     case 'Harsh Sunshine':
-      pokemon.types = ['Fire'];
+      id = toID('Castform-Sunny');
       break;
     case 'Rain':
     case 'Heavy Rain':
-      pokemon.types = ['Water'];
+      id = toID('Castform-Rainy');
       break;
     case 'Hail':
     case 'Snow':
-      pokemon.types = ['Ice'];
+      id = toID('Castform-Snowy');
       break;
     default:
-      pokemon.types = ['Normal'];
+      id = toID('Castform');
     }
+    const species = pokemon.gen.species.get(id);
+    if (!species || species === pokemon.species) return; // no forme change
+    // assume type changes are re-applied uniformly
+    // NOTE tera blocks this type change,
+    //  but only if done before forme change or on future switch in
+    // may want to block on that case as well in the future, but it wasn't handled before anyway
+    if (pokemon.types === pokemon.species.types) pokemon.types = species.types;
+    // apply the name and species for consistent output
+    pokemon.species = species;
+    pokemon.name = species.name;
   }
 }
 
