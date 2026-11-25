@@ -1003,7 +1003,10 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
   if (description.isSwordOfRuin) {
     output += 'Sword of Ruin ';
   }
-  output = appendIfSet(output, getOverriddenTypes(attacker));
+  if (description.attackerAbility !== 'Libero' && description.attackerAbility !== 'Protean') {
+    // including this is redundant with these abilities
+    output = appendIfSet(output, getOverriddenTypes(attacker));
+  }
   output += description.attackerName + ' ';
   if (description.isHelpingHand) {
     output += 'Helping Hand ';
@@ -1141,8 +1144,9 @@ function serializeText(arr: string[]) {
  * @returns types as "type1/type2" if the Pokemon's species types were manually overridden.
  */
 function getOverriddenTypes(pokemon: Pokemon) {
-  const expect = pokemon.species.types;
-  const actual = pokemon.types;
+  const expect = pokemon.gen.species.get(pokemon.species.id)?.types?.filter(Boolean);
+  if (!expect) return undefined;
+  const actual = pokemon.species.types.filter(Boolean);
   if (expect.length !== actual.length || actual.some((t, i) => t !== expect[i])) {
     return `${actual.join('/')}-type`;
   }
