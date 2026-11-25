@@ -531,6 +531,16 @@ describe('calc', () => {
           );
         }
       });
+      test(`type overrides show in output (gen ${gen}`, () => {
+        // NOTE this can't be tested on a dual type pokemon because overrides doesn't merge properly with them
+        const result = calculate(
+          Pokemon('Abra', {overrides: {types: ['Ghost', 'Poison']}}),
+          Pokemon('Pikachu', {overrides: {types: ['Psychic']}}),
+          Move('Psychic')
+        );
+        expect(result.desc()).toMatch('Ghost/Poison-type Abra');
+        expect(result.desc()).toMatch('Psychic-type Pikachu');
+      });
     });
     inGens([8, 9], ({gen, calculate, Pokemon, Move}) => {
       test('Knock Off vs. Zacian Crowned', () => {
