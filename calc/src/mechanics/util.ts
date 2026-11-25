@@ -198,14 +198,9 @@ export function checkForecast(pokemon: Pokemon, weather?: Weather) {
       id = toID('Castform');
     }
     const species = pokemon.gen.species.get(id);
-    if (!species || species === pokemon.species) return; // no forme change
-    // assume type changes are re-applied uniformly
-    // NOTE tera blocks this type change,
-    //  but only if done before forme change or on future switch in
-    // may want to block on that case as well in the future, but it wasn't handled before anyway
-    if (pokemon.types === pokemon.species.types) pokemon.types = species.types;
-    // apply the name and species for consistent output
+    if (!species || species.id === pokemon.species.id) return; // no forme change
     pokemon.species = species;
+    pokemon.types = species.types;
     pokemon.name = species.name;
   }
 }
