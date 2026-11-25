@@ -43,7 +43,7 @@ describe('calc', () => {
     });
 
     tests('Comet Punch', ({gen, calculate, Pokemon, Move}) => {
-      expect(calculate(Pokemon('Snorlax'), Pokemon('Vulpix'), Move('Comet Punch'))).toMatch(gen, {
+      expect(calculate(Pokemon('Snorlax'), Pokemon('Vulpix'), Move('Comet Punch'))).toMatchResult(gen, {
         1: {range: [108, 129], desc: 'Snorlax Comet Punch (3 hits) vs. Vulpix', result: '(38.7 - 46.2%) -- guaranteed 3HKO'},
         3: {range: [132, 156], desc: '0 Atk Snorlax Comet Punch (3 hits) vs. 0 HP / 0 Def Vulpix', result: '(60.8 - 71.8%) -- guaranteed 2HKO'},
         4: {range: [129, 156], result: '(59.4 - 71.8%) -- guaranteed 2HKO'},
