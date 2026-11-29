@@ -493,7 +493,7 @@ var SETDEX_GSC = {
     "UU Offensive Utility": {"item":"Leftovers","moves":["Hypnosis","Psychic","Thunder","Explosion"]}
   },
   "Onix": {
-    "PU Defensive": {"moves":["Rock Slide","Earthquake","Explosion","Roar"]},
+    "PU Defensive": {"item":"Leftovers","moves":["Rock Slide","Earthquake","Explosion","Roar"]},
     "ZU Substitute": {"item":"Leftovers","moves":["Earthquake","Explosion","Toxic","Substitute"]},
     "ZU TREE": {"item":"Leftovers","moves":["Toxic","Roar","Earthquake","Explosion"]},
     "ZU Sharpen": {"item":"Leftovers","moves":["Sharpen","Earthquake","Rock Slide","Explosion"]}

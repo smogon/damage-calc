@@ -79,7 +79,7 @@ var SETDEX_CHAMPIONS = {
     "OU Showdown Usage": {"ability":"Rock Head","item":"Focus Sash","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Flare Blitz","Head Smash","Extreme Speed","Will-O-Wisp"]}
   },
   "Alakazam": {
-    "OU Focus Sash": {"ability":"Magic Guard","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Psyshock","Focus Blast","Shadow Ball","Nasty Plot"]}
+    "OU Attacker": {"ability":"Magic Guard","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Psyshock","Shadow Ball","Focus Blast","Nasty Plot"]}
   },
   "Gengar": {
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Cursed Body","item":"Gengarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Sludge Bomb","Substitute","Protect"]},
@@ -501,7 +501,7 @@ var SETDEX_CHAMPIONS = {
     "VGC 2026 Reg M-C Glass Cannon": {"level":50,"ability":"Tough Claws","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Accelerock","Rock Slide","Close Combat","Protect"]}
   },
   "Toxapex": {
-    "OU Regenerator Wall": {"ability":"Regenerator","item":"Sitrus Berry","nature":"Careful","sps":{"hp":32,"df":2,"sd":32},"moves":["Liquidation","Toxic","Haze","Recover"]},
+    "OU The Pex": {"ability":"Regenerator","item":"Eject Button","nature":"Relaxed","sps":{"hp":32,"df":13,"sd":21},"moves":["Poison Jab","Surf","Recover","Haze"]},
     "VGC 2026 Reg M-C Defensive Support": {"level":50,"ability":"Regenerator","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":16,"sd":18},"moves":["Infestation","Wide Guard","Toxic","Baneful Bunker"]},
     "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Recover","Toxic","Haze","Infestation"]}
   },
@@ -560,7 +560,7 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Psychic Surge","item":"Terrain Extender","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Expanding Force","Mystical Fire","Encore","Dazzling Gleam"]}
   },
   "Indeedee-F": {
-    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Psychic Surge","item":"Psychic Seed","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Follow Me","Trick Room","Helping Hand","Psychic"]}
+    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Psychic Surge","item":"Rocky Helmet","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Follow Me","Psychic","Helping Hand","Trick Room"]}
   },
   "Dragapult": {
     "OU Hex": {"ability":"Clear Body","item":"Spell Tag","nature":"Timid","sps":{"df":2,"sa":32,"sp":32},"moves":["Hex","Draco Meteor","Will-O-Wisp","U-turn"]},
