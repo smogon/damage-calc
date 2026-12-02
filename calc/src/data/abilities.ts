@@ -348,7 +348,7 @@ const SV = SS.concat([
   'Spicy Spray',
 ]);
 
-const CHAMPIONS_BLACKLIST = [
+const CHAMPIONS = SV.filter(a => ![
   'Air Lock',
   'Anger Shell',
   'Arena Trap',
@@ -437,9 +437,7 @@ const CHAMPIONS_BLACKLIST = [
   'Wonder Guard',
   'Wonder Skin',
   'Zen Mode',
-];
-
-const CHAMPIONS = SV.filter(f => !CHAMPIONS_BLACKLIST.includes(f));
+].includes(a));
 
 export const ABILITIES = [CHAMPIONS, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV];
 
