@@ -3,11 +3,12 @@ var SETDEX_CHAMPIONS = {
     "VGC 2026 Reg M-C Chlorophyll Sweeper": {"level":50,"ability":"Chlorophyll","item":"Focus Sash","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Sludge Bomb","Earth Power","Sleep Powder","Protect"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Chlorophyll","item":"Venusaurite","nature":"Modest","sps":{"hp":32,"df":7,"sa":18,"sp":9},"moves":["Giga Drain","Sludge Bomb","Protect","Earth Power"]},
     "BSS Reg M-C Special Tank": {"level":50,"ability":"Chlorophyll","item":"Venusaurite","nature":"Calm","sps":{"hp":32,"df":2,"sd":32},"moves":["Synthesis","Sludge Bomb","Earth Power","Leech Seed"]},
-    "OU Showdown Usage": {"ability":"Chlorophyll","item":"Life Orb","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Weather Ball","Giga Drain","Growth","Earth Power"]}
+    "OU Showdown Usage": {"ability":"Chlorophyll","item":"Life Orb","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Weather Ball","Earth Power","Giga Drain","Growth"]}
   },
   "Venusaur-Mega": {
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Thick Fat","item":"Venusaurite","nature":"Modest","sps":{"hp":32,"df":7,"sa":18,"sp":9},"moves":["Giga Drain","Sludge Bomb","Protect","Earth Power"]},
-    "BSS Reg M-C Special Tank": {"level":50,"ability":"Thick Fat","item":"Venusaurite","nature":"Calm","sps":{"hp":32,"df":2,"sd":32},"moves":["Synthesis","Sludge Bomb","Earth Power","Leech Seed"]}
+    "BSS Reg M-C Special Tank": {"level":50,"ability":"Thick Fat","item":"Venusaurite","nature":"Calm","sps":{"hp":32,"df":2,"sd":32},"moves":["Synthesis","Sludge Bomb","Earth Power","Leech Seed"]},
+    "OU Showdown Usage": {"ability":"Thick Fat","item":"Venusaurite","nature":"Calm","sps":{"hp":32,"df":2,"sd":32},"moves":["Giga Drain","Sludge Bomb","Synthesis","Earth Power"]}
   },
   "Charizard": {
     "OU Dragon Dance": {"ability":"Blaze","item":"Charizardite X","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Dragon Dance","Roost","Dragon Claw","Flare Blitz"]},
@@ -36,7 +37,8 @@ var SETDEX_CHAMPIONS = {
   "Blastoise": {
     "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Rain Dish","item":"Blastoisinite","nature":"Modest","sps":{"hp":13,"sa":28,"sp":25},"moves":["Water Spout","Dark Pulse","Shell Smash","Protect"]},
     "BSS Reg M-C Half-Shell Hero (Shell Smash Sweeper)": {"level":50,"ability":"Torrent","item":"Blastoisinite","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Shell Smash","Aura Sphere","Dark Pulse","Water Pulse"]},
-    "BSS Reg M-C Turtle Power! (Bulky Attacker)": {"level":50,"ability":"Torrent","item":"Blastoisinite","nature":"Modest","sps":{"hp":32,"df":2,"sa":32},"moves":["Aura Sphere","Dark Pulse","Water Pulse","Aqua Jet"]}
+    "BSS Reg M-C Turtle Power! (Bulky Attacker)": {"level":50,"ability":"Torrent","item":"Blastoisinite","nature":"Modest","sps":{"hp":32,"df":2,"sa":32},"moves":["Aura Sphere","Dark Pulse","Water Pulse","Aqua Jet"]},
+    "OU Showdown Usage": {"ability":"Torrent","item":"White Herb","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Ice Beam","Shell Smash","Surf","Aura Sphere"]}
   },
   "Blastoise-Mega": {
     "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Mega Launcher","item":"Blastoisinite","nature":"Modest","sps":{"hp":13,"sa":28,"sp":25},"moves":["Water Spout","Dark Pulse","Shell Smash","Protect"]},
@@ -46,37 +48,35 @@ var SETDEX_CHAMPIONS = {
   "Raichu": {
     "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Lightning Rod","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Zap Cannon","Focus Blast","Fake Out","Protect"]},
-    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]},
-    "OU Showdown Usage": {"ability":"Static","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Volt Switch","Alluring Voice"]}
+    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]}
   },
   "Raichu-Mega-X": {
     "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Electric Surge","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]}
   },
   "Raichu-Mega-Y": {
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Zap Cannon","Focus Blast","Fake Out","Protect"]},
-    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]},
-    "OU Showdown Usage": {"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Volt Switch","Alluring Voice"]}
+    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]}
   },
   "Clefable": {
     "OU Defensive Utility": {"ability":"Magic Guard","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Moonblast","Stealth Rock","Flamethrower","Moonlight"]},
     "OU Unaware Wall": {"ability":"Unaware","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Calm Mind","Moonblast","Flamethrower","Moonlight"]},
     "OU Mega Utility": {"ability":"Magic Guard","item":"Clefablite","nature":"Modest","sps":{"hp":21,"sa":32,"sp":13},"moves":["Moonblast","Moonlight","Calm Mind","Flamethrower"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Unaware","item":"Life Orb","nature":"Modest","sps":{"hp":10,"df":27,"sa":25,"sp":4},"moves":["Moonblast","Moonlight","Flamethrower","Thunderbolt"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Cute Charm","item":"Clefablite","nature":"Bold","sps":{"hp":29,"df":27,"sd":7,"sp":3},"moves":["Moonblast","Moonlight","Flamethrower","Cosmic Power"]}
   },
   "Clefable-Mega": {
     "OU Mega Utility": {"ability":"Magic Bounce","item":"Clefablite","nature":"Modest","sps":{"hp":21,"sa":32,"sp":13},"moves":["Moonblast","Moonlight","Calm Mind","Flamethrower"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Magic Bounce","item":"Clefablite","nature":"Bold","sps":{"hp":32,"df":32,"sa":2},"moves":["Moonlight","Flamethrower","Calm Mind","Moonblast"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Magic Bounce","item":"Clefablite","nature":"Bold","sps":{"hp":29,"df":27,"sd":7,"sp":3},"moves":["Moonblast","Moonlight","Flamethrower","Cosmic Power"]}
   },
   "Ninetales-Alola": {
     "VGC 2026 Reg M-C Choice Scarf": {"level":50,"ability":"Snow Warning","item":"Choice Scarf","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Blizzard","Freeze-Dry","Icy Wind","Encore"]},
     "VGC 2026 Reg M-C Disruptive Support": {"level":50,"ability":"Snow Warning","item":"Never-Melt Ice","nature":"Timid","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Blizzard","Freeze-Dry","Encore","Protect"]},
     "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Snow Warning","item":"Never-Melt Ice","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Blizzard","Aurora Veil","Encore","Protect"]},
     "BSS Reg M-C Aurora Veil Support": {"level":50,"ability":"Snow Warning","item":"Light Clay","nature":"Bold","sps":{"hp":31,"df":9,"sp":26},"moves":["Aurora Veil","Freeze-Dry","Blizzard","Encore"]},
-    "OU Showdown Usage": {"ability":"Snow Warning","item":"Never-Melt Ice","nature":"Timid","sps":{"hp":1,"sa":32,"sd":1,"sp":32},"moves":["Aurora Veil","Freeze-Dry","Blizzard","Moonblast"]}
+    "OU Showdown Usage": {"ability":"Snow Warning","item":"Choice Scarf","nature":"Timid","sps":{"sa":32,"sd":1,"sp":32},"moves":["Moonblast","Blizzard","Freeze-Dry","Aurora Veil"]}
   },
   "Arcanine-Hisui": {
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Rock Head","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Flare Blitz","Head Smash","Extreme Speed","Protect"]},
-    "OU Showdown Usage": {"ability":"Rock Head","item":"Focus Sash","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Flare Blitz","Head Smash","Extreme Speed","Will-O-Wisp"]}
+    "OU Showdown Usage": {"ability":"Rock Head","item":"Focus Sash","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Head Smash","Flare Blitz","Extreme Speed","Will-O-Wisp"]}
   },
   "Alakazam": {
     "OU Attacker": {"ability":"Magic Guard","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Psyshock","Shadow Ball","Focus Blast","Nasty Plot"]}
@@ -84,12 +84,13 @@ var SETDEX_CHAMPIONS = {
   "Gengar": {
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Cursed Body","item":"Gengarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Sludge Bomb","Substitute","Protect"]},
     "VGC 2026 Reg M-C Perish Trapper": {"level":50,"ability":"Cursed Body","item":"Gengarite","nature":"Timid","sps":{"hp":32,"df":29,"sp":5},"moves":["Shadow Ball","Perish Song","Disable","Protect"]},
-    "BSS Reg M-C Focus Sash": {"level":50,"ability":"Cursed Body","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Icy Wind","Sludge Wave","Destiny Bond"]}
+    "BSS Reg M-C Focus Sash": {"level":50,"ability":"Cursed Body","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Icy Wind","Sludge Wave","Destiny Bond"]},
+    "OU Showdown Usage": {"ability":"Cursed Body","item":"Choice Scarf","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Sludge Wave","Focus Blast","Sludge Bomb"]}
   },
   "Gengar-Mega": {
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Shadow Tag","item":"Gengarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Sludge Bomb","Substitute","Protect"]},
     "VGC 2026 Reg M-C Perish Trapper": {"level":50,"ability":"Shadow Tag","item":"Gengarite","nature":"Timid","sps":{"hp":32,"df":29,"sp":5},"moves":["Shadow Ball","Perish Song","Disable","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Shadow Tag","item":"Gengarite","nature":"Timid","sps":{"hp":16,"df":2,"sa":16,"sp":32},"moves":["Shadow Ball","Sludge Wave","Icy Wind","Protect"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Shadow Tag","item":"Gengarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Sludge Wave","Protect","Icy Wind"]}
   },
   "Kangaskhan-Mega": {
     "BSS Reg M-C All-Out Attacker": {"level":50,"ability":"Scrappy","item":"Kangaskhanite","nature":"Adamant","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Double-Edge","Sucker Punch","Earthquake","Ice Punch"]}
@@ -111,8 +112,7 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Sweeper": {"level":50,"ability":"Intimidate","item":"Gyaradosite","nature":"Jolly","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Dragon Dance","Waterfall","Earthquake","Ice Fang"]}
   },
   "Gyarados-Mega": {
-    "BSS Reg M-C Sweeper": {"level":50,"ability":"Mold Breaker","item":"Gyaradosite","nature":"Jolly","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Dragon Dance","Waterfall","Earthquake","Ice Fang"]},
-    "OU Showdown Usage": {"ability":"Mold Breaker","item":"Gyaradosite","nature":"Adamant","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Dragon Dance","Waterfall","Earthquake","Crunch"]}
+    "BSS Reg M-C Sweeper": {"level":50,"ability":"Mold Breaker","item":"Gyaradosite","nature":"Jolly","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Dragon Dance","Waterfall","Earthquake","Ice Fang"]}
   },
   "Ditto": {
     "OU Among Us (Revenge Killer)": {"ability":"Imposter","item":"Choice Scarf","nature":"Quiet","sps":{"hp":31,"at":3,"sa":32},"moves":["Transform"]},
@@ -129,7 +129,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Snorlax": {
     "VGC 2026 Reg M-C Bulky Support": {"level":50,"ability":"Thick Fat","item":"Leftovers","nature":"Relaxed","sps":{"hp":21,"df":32,"sd":13},"moves":["Protect","Yawn","Fissure","Double-Edge"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thick Fat","item":"Leftovers","nature":"Adamant","sps":{"hp":6,"at":10,"df":32,"sd":18},"moves":["Ice Punch","Yawn","Heat Crash","Earthquake"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thick Fat","item":"Leftovers","nature":"Careful","sps":{"hp":8,"df":26,"sd":32},"moves":["Earthquake","Yawn","Rest","Fissure"]}
   },
   "Dragonite": {
     "OU Dragon Dance": {"ability":"Multiscale","item":"Leftovers","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Dragon Dance","Earthquake","Ice Spinner","Extreme Speed"]},
@@ -141,7 +141,7 @@ var SETDEX_CHAMPIONS = {
   "Dragonite-Mega": {
     "OU Special Attacker": {"ability":"Multiscale","item":"Dragoninite","nature":"Timid","sps":{"sa":32,"sd":2,"sp":32},"moves":["Draco Meteor","Hurricane","Flamethrower","Roost"]},
     "BSS Reg M-C Special Attacker": {"level":50,"ability":"Multiscale","item":"Dragoninite","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Draco Meteor","Thunderbolt","Flamethrower","Ice Beam"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Multiscale","item":"Dragoninite","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Protect","Heat Wave","Tailwind"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Multiscale","item":"Dragoninite","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Protect","Tailwind","Heat Wave"]}
   },
   "Meganium": {
     "OU Bulky Attacker": {"ability":"Leaf Guard","item":"Meganiumite","nature":"Modest","sps":{"hp":21,"sa":32,"sp":13},"moves":["Solar Beam","Weather Ball","Dazzling Gleam","Synthesis"]},
@@ -156,12 +156,13 @@ var SETDEX_CHAMPIONS = {
     "VGC 2026 Reg M-C Rain Support": {"level":50,"ability":"Drizzle","item":"Sitrus Berry","nature":"Calm","sps":{"hp":31,"df":23,"sd":12},"moves":["Weather Ball","Perish Song","Protect","Hypnosis"]}
   },
   "Umbreon": {
-    "BSS Reg M-C That's Amore! (Defensive Wish Passer)": {"level":50,"ability":"Inner Focus","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Foul Play","Yawn","Wish","Protect"]}
+    "BSS Reg M-C That's Amore! (Defensive Wish Passer)": {"level":50,"ability":"Inner Focus","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Foul Play","Yawn","Wish","Protect"]},
+    "OU Showdown Usage": {"ability":"Synchronize","item":"Chople Berry","nature":"Calm","sps":{"hp":32,"df":2,"sd":32},"moves":["Foul Play","Protect","Wish","Toxic"]}
   },
   "Slowking-Galar": {
     "OU Defensive Pivot": {"ability":"Regenerator","item":"Colbur Berry","nature":"Sassy","sps":{"hp":32,"df":2,"sd":32},"moves":["Chilly Reception","Sludge Bomb","Future Sight","Thunder Wave"]},
     "OU Calm Mind": {"ability":"Regenerator","item":"Leftovers","nature":"Sassy","sps":{"hp":32,"sa":2,"sd":32},"moves":["Chilly Reception","Calm Mind","Sludge Bomb","Flamethrower"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","item":"Shuca Berry","nature":"Modest","sps":{"hp":31,"sa":21,"sd":14},"moves":["Sludge Bomb","Chilly Reception","Ice Beam","Flamethrower"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","item":"Shuca Berry","nature":"Modest","sps":{"hp":31,"sa":21,"sd":14},"moves":["Sludge Bomb","Flamethrower","Ice Beam","Chilly Reception"]}
   },
   "Scizor": {
     "OU Bulky Swords Dance": {"ability":"Light Metal","item":"Scizorite","nature":"Adamant","sps":{"hp":16,"at":32,"sp":18},"moves":["Swords Dance","Roost","Bullet Punch","Close Combat"]},
@@ -180,7 +181,7 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Special Wall": {"level":50,"ability":"Sand Stream","item":"Sitrus Berry","nature":"Careful","sps":{"hp":32,"at":2,"sd":32},"moves":["Stealth Rock","Knock Off","Rock Blast","Earthquake"]},
     "BSS Reg M-C Setup Sweeper": {"level":50,"ability":"Sand Stream","item":"Tyranitarite","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Dragon Dance","Knock Off","Stone Edge","Ice Punch"]},
     "BSS Reg M-C Bulky Attacker": {"level":50,"ability":"Sand Stream","item":"Tyranitarite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Knock Off","Rock Blast","Ice Punch","Superpower"]},
-    "OU Showdown Usage": {"ability":"Sand Stream","item":"Smooth Rock","nature":"Adamant","sps":{"hp":12,"at":32,"sp":22},"moves":["Knock Off","Stealth Rock","Stone Edge","Heavy Slam"]}
+    "OU Showdown Usage": {"ability":"Sand Stream","item":"Smooth Rock","nature":"Sassy","sps":{"hp":32,"df":2,"sd":32},"moves":["Knock Off","Stealth Rock","Ice Beam","Stone Edge"]}
   },
   "Tyranitar-Mega": {
     "VGC 2026 Reg M-C Sand Attacker": {"level":50,"ability":"Sand Stream","item":"Tyranitarite","nature":"Jolly","sps":{"hp":18,"at":16,"sp":32},"moves":["Rock Slide","Knock Off","Low Kick","Protect"]},
@@ -188,10 +189,9 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Bulky Attacker": {"level":50,"ability":"Sand Stream","item":"Tyranitarite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Knock Off","Rock Blast","Ice Punch","Superpower"]}
   },
   "Blaziken": {
-    "OU Life Orb": {"ability":"Speed Boost","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Flare Blitz","Close Combat","Knock Off"]},
-    "OU Focus Sash": {"ability":"Speed Boost","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Protect","Blaze Kick","Close Combat"]},
+    "OU Swords Dance": {"ability":"Speed Boost","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Flare Blitz","Close Combat","Earthquake"]},
     "VGC 2026 Reg M-C Glass Cannon": {"level":50,"ability":"Speed Boost","item":"Blazikenite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Flare Blitz","Close Combat","Rock Slide","Detect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Speed Boost","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Close Combat","Flare Blitz","Detect","Swords Dance"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Blaze","item":"Blazikenite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Flare Blitz","Close Combat","Thunder Punch","Swords Dance"]}
   },
   "Blaziken-Mega": {
     "VGC 2026 Reg M-C Glass Cannon": {"level":50,"ability":"Speed Boost","item":"Blazikenite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Flare Blitz","Close Combat","Rock Slide","Detect"]},
@@ -215,14 +215,16 @@ var SETDEX_CHAMPIONS = {
   },
   "Gardevoir": {
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Trace","item":"Gardevoirite","nature":"Modest","sps":{"hp":32,"df":2,"sa":32},"moves":["Expanding Force","Hyper Voice","Protect","Calm Mind"]},
-    "OU Showdown Usage": {"ability":"Synchronize","item":"Gardevoirite","nature":"Timid","sps":{"df":2,"sa":32,"sp":32},"moves":["Hyper Voice","Mystical Fire","Psyshock","Taunt"]}
+    "OU Showdown Usage": {"ability":"Synchronize","item":"Gardevoirite","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Mystical Fire","Psyshock","Taunt"]}
   },
   "Gardevoir-Mega": {
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Pixilate","item":"Gardevoirite","nature":"Modest","sps":{"hp":32,"df":2,"sa":32},"moves":["Expanding Force","Hyper Voice","Protect","Calm Mind"]},
-    "OU Showdown Usage": {"ability":"Pixilate","item":"Gardevoirite","nature":"Timid","sps":{"df":2,"sa":32,"sp":32},"moves":["Hyper Voice","Mystical Fire","Psyshock","Taunt"]}
+    "OU Showdown Usage": {"ability":"Pixilate","item":"Gardevoirite","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Mystical Fire","Psyshock","Taunt"]}
   },
   "Sableye": {
-    "VGC 2026 Reg M-C Screens Support": {"level":50,"ability":"Prankster","item":"Roseli Berry","nature":"Careful","sps":{"hp":32,"df":17,"sd":17},"moves":["Reflect","Light Screen","Rain Dance","Encore"]}
+    "VGC 2026 Reg M-C Screens Support": {"level":50,"ability":"Prankster","item":"Roseli Berry","nature":"Careful","sps":{"hp":32,"df":17,"sd":17},"moves":["Reflect","Light Screen","Rain Dance","Encore"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Prankster","item":"Light Clay","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Will-O-Wisp","Recover","Reflect","Light Screen"]},
+    "OU Showdown Usage": {"ability":"Keen Eye","item":"Sablenite","nature":"Careful","sps":{"hp":32,"df":2,"sd":32},"moves":["Will-O-Wisp","Recover","Knock Off","Protect"]}
   },
   "Mawile": {
     "OU Wallbreaker": {"ability":"Intimidate","item":"Mawilite","nature":"Adamant","sps":{"hp":13,"at":32,"sp":21},"moves":["Swords Dance","Play Rough","Knock Off","Sucker Punch"]},
@@ -242,25 +244,26 @@ var SETDEX_CHAMPIONS = {
   },
   "Torkoal": {
     "VGC 2026 Reg M-C Trick Room Sweeper": {"level":50,"ability":"Drought","item":"Charcoal","nature":"Quiet","sps":{"hp":32,"sa":32,"sd":2},"moves":["Eruption","Heat Wave","Weather Ball","Protect"]},
-    "OU Showdown Usage": {"ability":"Drought","item":"Heat Rock","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Rapid Spin","Stealth Rock","Will-O-Wisp","Lava Plume"]}
+    "OU Showdown Usage": {"ability":"Drought","item":"Heat Rock","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Rapid Spin","Stealth Rock","Lava Plume","Body Press"]}
   },
   "Milotic": {
+    "VGC 2026 Reg M-C Bulky Support": {"level":50,"ability":"Competitive","item":"Sitrus Berry","nature":"Calm","sps":{"hp":30,"df":14,"sa":2,"sd":7,"sp":13},"moves":["Scald","Ice Beam","Icy Wind","Protect"]},
     "VGC 2026 Reg M-C Bulky Offense": {"level":50,"ability":"Competitive","item":"Leftovers","nature":"Modest","sps":{"hp":32,"df":13,"sa":9,"sd":1,"sp":11},"moves":["Muddy Water","Coil","Hypnosis","Protect"]}
   },
   "Absol-Mega-Z": {
     "OU Swords Dance": {"ability":"Justified","item":"Absolite Z","nature":"Jolly","sps":{"at":31,"df":3,"sp":32},"moves":["Swords Dance","Shadow Claw","Close Combat","Sucker Punch"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sharpness","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Night Slash","Close Combat","Shadow Claw","Detect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Sharpness","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Shadow Claw","Swords Dance","Close Combat","Sucker Punch"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sharpness","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Night Slash","Close Combat","Protect","Shadow Claw"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Sharpness","item":"Absolite Z","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Shadow Claw","Close Combat","Sucker Punch","Swords Dance"]}
   },
   "Absol": {
     "OU Swords Dance": {"ability":"Pressure","item":"Absolite Z","nature":"Jolly","sps":{"at":31,"df":3,"sp":32},"moves":["Swords Dance","Shadow Claw","Close Combat","Sucker Punch"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Pressure","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Night Slash","Close Combat","Shadow Claw","Detect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Pressure","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Shadow Claw","Swords Dance","Close Combat","Sucker Punch"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Pressure","item":"Absolite Z","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Night Slash","Close Combat","Protect","Shadow Claw"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Pressure","item":"Absolite Z","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Shadow Claw","Close Combat","Sucker Punch","Swords Dance"]}
   },
   "Salamence": {
     "VGC 2026 Reg M-C Special Attacker": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Draco Meteor","Tailwind","Protect"]},
     "BSS Reg M-C Bulky Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Adamant","sps":{"hp":18,"at":15,"df":3,"sp":30},"moves":["Dragon Dance","Double-Edge","Earthquake","Roost"]},
-    "OU Showdown Usage": {"ability":"Intimidate","item":"Rocky Helmet","nature":"Adamant","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Earthquake","Temper Flare","Dragon Claw","Dragon Dance"]}
+    "OU Showdown Usage": {"ability":"Intimidate","item":"Rocky Helmet","nature":"Adamant","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Earthquake","Dragon Dance","Draco Meteor","Temper Flare"]}
   },
   "Salamence-Mega": {
     "VGC 2026 Reg M-C Special Attacker": {"level":50,"ability":"Aerilate","item":"Salamencite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Draco Meteor","Tailwind","Protect"]},
@@ -303,7 +306,9 @@ var SETDEX_CHAMPIONS = {
     "OU TankChomp": {"ability":"Rough Skin","item":"Leftovers","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Dragon Tail","Spikes"]},
     "OU Swords Dance": {"ability":"Rough Skin","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Scale Shot","Earthquake","Fire Fang"]},
     "OU Choice Scarf": {"ability":"Rough Skin","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Outrage","Stone Edge","Poison Jab"]},
-    "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Rough Skin","item":"Garchompite Z","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Power Gem","Earth Power","Protect"]},
+    "VGC 2026 Reg M-C Choice Scarf Attacker": {"level":50,"ability":"Rough Skin","item":"Choice Scarf","nature":"Adamant","sps":{"hp":14,"at":20,"sp":32},"moves":["Stomping Tantrum","Earthquake","Dragon Claw","Rock Slide"]},
+    "VGC 2026 Reg M-C Mega Fast Attacker": {"level":50,"ability":"Rough Skin","item":"Garchompite Z","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Power Gem","Earth Power","Protect"]},
+    "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Rough Skin","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Dragon Claw","Rock Slide","Protect"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Rough Skin","item":"Sitrus Berry","nature":"Adamant","sps":{"hp":23,"at":18,"sd":3,"sp":22},"moves":["Earthquake","Dragon Claw","Rock Slide","Protect"]},
     "VGC 2026 Reg M-C Choice Scarf": {"level":50,"ability":"Rough Skin","item":"Choice Scarf","nature":"Adamant","sps":{"at":29,"sd":15,"sp":22},"moves":["Earthquake","Stomping Tantrum","Dragon Claw","Rock Slide"]},
     "BSS Reg M-C Offensive Stealth Rock": {"level":50,"ability":"Rough Skin","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Stealth Rock","Earthquake","Outrage","Rock Tomb"]},
@@ -312,14 +317,14 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Chonky Chomp (Phazer)": {"level":50,"ability":"Rough Skin","item":"Sitrus Berry","nature":"Jolly","sps":{"hp":32,"df":11,"sd":12,"sp":11},"moves":["Stealth Rock","Dragon Tail","Earthquake","Spikes"]}
   },
   "Garchomp-Mega-Z": {
-    "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Levitate","item":"Garchompite Z","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Power Gem","Earth Power","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Levitate","item":"Garchompite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Draco Meteor","Earth Power","Poison Jab"]},
-    "OU Showdown Usage": {"ability":"Levitate","item":"Garchompite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Draco Meteor","Flamethrower","Earth Power","Fire Blast"]}
+    "VGC 2026 Reg M-C Mega Fast Attacker": {"level":50,"ability":"Levitate","item":"Garchompite Z","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Power Gem","Earth Power","Protect"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Levitate","item":"Garchompite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Draco Meteor","Earthquake","Flamethrower","Fire Blast"]},
+    "OU Showdown Usage": {"ability":"Levitate","item":"Garchompite Z","nature":"Naive","sps":{"at":2,"sa":32,"sp":32},"moves":["Draco Meteor","Flamethrower","Earthquake","Earth Power"]}
   },
   "Lucario": {
     "BSS Reg M-C Swords Dance": {"level":50,"ability":"Steadfast","item":"Lucarionite","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Close Combat","Meteor Mash","Extreme Speed"]},
     "BSS Reg M-C Special Sweeper": {"level":50,"ability":"Inner Focus","item":"Lucarionite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Nasty Plot","Aura Sphere","Flash Cannon","Vacuum Wave"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Steadfast","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Aura Sphere","Flash Cannon","Protect","Detect"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Steadfast","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Aura Sphere","Flash Cannon","Detect","Protect"]}
   },
   "Lucario-Mega": {
     "BSS Reg M-C Swords Dance": {"level":50,"ability":"Adaptability","item":"Lucarionite","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Close Combat","Meteor Mash","Extreme Speed"]},
@@ -327,11 +332,13 @@ var SETDEX_CHAMPIONS = {
   },
   "Hippowdon": {
     "OU Mixed Wall": {"ability":"Sand Stream","item":"Leftovers","nature":"Impish","sps":{"hp":32,"df":7,"sd":27},"moves":["Stealth Rock","Earthquake","Slack Off","Whirlwind"]},
-    "BSS Reg M-C Stealth Rock": {"level":50,"ability":"Sand Stream","item":"Sitrus Berry","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Yawn","Slack Off"]}
+    "BSS Reg M-C Stealth Rock": {"level":50,"ability":"Sand Stream","item":"Sitrus Berry","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Yawn","Slack Off"]},
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sand Stream","item":"Leftovers","nature":"Careful","sps":{"hp":32,"df":6,"sd":28},"moves":["Protect","High Horsepower","Yawn","Stone Edge"]}
   },
   "Mamoswine": {
     "VGC 2026 Reg M-C Sash Attacker": {"level":50,"ability":"Oblivious","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Ice Shard","High Horsepower","Icicle Crash","Protect"]},
-    "BSS Reg M-C Curly Brace's Machine Gun (Offensive)": {"level":50,"ability":"Oblivious","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Stealth Rock","Icicle Spear","Ice Shard","Earthquake"]}
+    "BSS Reg M-C Curly Brace's Machine Gun (Offensive)": {"level":50,"ability":"Oblivious","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Stealth Rock","Icicle Spear","Ice Shard","Earthquake"]},
+    "OU Showdown Usage": {"ability":"Thick Fat","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Ice Shard","Earthquake","Icicle Crash","Stealth Rock"]}
   },
   "Froslass": {
     "OU Special Attacker": {"ability":"Cursed Body","item":"Froslassite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Nasty Plot","Blizzard","Shadow Ball","Thunderbolt"]},
@@ -369,7 +376,7 @@ var SETDEX_CHAMPIONS = {
     "OU Choice Scarf": {"ability":"Mold Breaker","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Iron Head","Rapid Spin","Stealth Rock"]},
     "OU Sand Sweeper": {"ability":"Sand Rush","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Earthquake","Iron Head","Rock Slide"]},
     "VGC 2026 Reg M-C Sand Sweeper": {"level":50,"ability":"Sand Rush","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Iron Head","Protect","Rock Slide","High Horsepower"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Sand Rush","item":"Air Balloon","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Iron Head","Swords Dance","Substitute"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Sand Rush","item":"Life Orb","nature":"Adamant","sps":{"at":32,"df":8,"sp":26},"moves":["Earthquake","Rock Slide","Swords Dance","Iron Head"]}
   },
   "Whimsicott": {
     "VGC 2026 Reg M-C Disruptive Support": {"level":50,"ability":"Prankster","item":"Focus Sash","nature":"Timid","sps":{"df":2,"sa":32,"sp":32},"moves":["Moonblast","Tailwind","Encore","Protect"]},
@@ -386,7 +393,7 @@ var SETDEX_CHAMPIONS = {
     "OU Bulky Quiver Dance": {"ability":"Flame Body","item":"Leftovers","nature":"Bold","sps":{"hp":31,"df":28,"sp":7},"moves":["Quiver Dance","Fiery Dance","Bug Buzz","Morning Sun"]},
     "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Flame Body","item":"Grassy Seed","nature":"Modest","sps":{"hp":16,"df":8,"sa":25,"sp":17},"moves":["Heat Wave","Giga Drain","Quiver Dance","Protect"]},
     "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Flame Body","item":"Rocky Helmet","nature":"Timid","sps":{"hp":32,"df":12,"sd":1,"sp":21},"moves":["Rage Powder","Overheat","Struggle Bug","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Flame Body","item":"Sitrus Berry","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Quiver Dance","Fiery Dance","Bug Buzz","Giga Drain"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Flame Body","item":"Choice Scarf","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Fiery Dance","Bug Buzz","Quiver Dance","Giga Drain"]}
   },
   "Delphox": {
     "OU Wallbreaker": {"ability":"Blaze","item":"Delphoxite","nature":"Timid","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Flamethrower","Psyshock","Dazzling Gleam","Nasty Plot"]},
@@ -410,18 +417,19 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C All-out Attacker": {"level":50,"ability":"Protean","item":"Greninjite","nature":"Timid","sps":{"hp":8,"sa":32,"sp":26},"moves":["Ice Beam","Sludge Wave","Dark Pulse","Hydro Pump"]}
   },
   "Talonflame": {
-    "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Gale Wings","item":"Sharp Beak","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Tailwind","Protect","Flare Blitz","Brave Bird"]}
+    "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Gale Wings","item":"Sharp Beak","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Tailwind","Protect","Flare Blitz","Brave Bird"]},
+    "OU Showdown Usage": {"ability":"Flame Body","nature":"Bold","sps":{"hp":32,"df":27,"sp":7},"moves":["Roost","Overheat","Will-O-Wisp","Defog"]}
   },
   "Vivillon": {
     "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Compound Eyes","item":"Choice Scarf","nature":"Timid","ivs":{"at":0},"sps":{"hp":2,"sa":32,"sp":32},"moves":["Rage Powder","Sleep Powder","Hurricane","Pollen Puff"]}
   },
   "Pyroar": {
     "VGC 2026 Reg M-C Sun Attacker": {"level":50,"ability":"Unnerve","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Heat Wave","Overheat","Solar Beam","Protect"]},
-    "OU Showdown Usage": {"ability":"Rivalry","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Hyper Voice","Will-O-Wisp","Substitute"]}
+    "OU Showdown Usage": {"ability":"Rivalry","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Hyper Voice","Substitute","Will-O-Wisp"]}
   },
   "Pyroar-Mega": {
     "VGC 2026 Reg M-C Sun Attacker": {"level":50,"ability":"Fire Mane","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Heat Wave","Overheat","Solar Beam","Protect"]},
-    "OU Showdown Usage": {"ability":"Fire Mane","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Hyper Voice","Will-O-Wisp","Substitute"]}
+    "OU Showdown Usage": {"ability":"Fire Mane","item":"Pyroarite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Hyper Voice","Substitute","Will-O-Wisp"]}
   },
   "Floette-Eternal": {
     "OU Offensive Calm Mind": {"ability":"Flower Veil","item":"Floettite","nature":"Timid","sps":{"sa":32,"sd":2,"sp":32},"moves":["Calm Mind","Moonblast","Draining Kiss","Substitute"]},
@@ -482,7 +490,7 @@ var SETDEX_CHAMPIONS = {
   "Sylveon": {
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Pixilate","item":"Fairy Feather","nature":"Modest","sps":{"hp":9,"df":22,"sa":20,"sp":15},"moves":["Hyper Voice","Hyper Beam","Quick Attack","Detect"]},
     "VGC 2026 Reg M-C Bulky Offensive": {"level":50,"ability":"Pixilate","item":"Fairy Feather","nature":"Modest","sps":{"hp":25,"df":24,"sa":12,"sp":5},"moves":["Hyper Voice","Hyper Beam","Quick Attack","Detect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Pixilate","item":"Leftovers","nature":"Modest","sps":{"hp":21,"df":12,"sa":30,"sp":3},"moves":["Hyper Voice","Quick Attack","Mystical Fire","Yawn"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Pixilate","item":"Sitrus Berry","nature":"Modest","sps":{"hp":23,"df":27,"sa":10,"sp":6},"moves":["Hyper Voice","Quick Attack","Yawn","Mystical Fire"]}
   },
   "Hawlucha": {
     "OU Grassy Terrain Sweeper": {"ability":"Unburden","item":"Grassy Seed","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Swords Dance","Acrobatics","Close Combat","Substitute"]}
@@ -503,25 +511,26 @@ var SETDEX_CHAMPIONS = {
   "Toxapex": {
     "OU The Pex": {"ability":"Regenerator","item":"Eject Button","nature":"Relaxed","sps":{"hp":32,"df":13,"sd":21},"moves":["Poison Jab","Surf","Recover","Haze"]},
     "VGC 2026 Reg M-C Defensive Support": {"level":50,"ability":"Regenerator","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":16,"sd":18},"moves":["Infestation","Wide Guard","Toxic","Baneful Bunker"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Recover","Toxic","Haze","Infestation"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Recover","Haze","Toxic","Infestation"]}
   },
   "Araquanid": {
-    "OU Sticky Web": {"ability":"Water Bubble","item":"Sitrus Berry","nature":"Quiet","sps":{"hp":32,"at":2,"sa":32},"moves":["Sticky Web","Lunge","Surf","Endeavor"]}
+    "OU Sticky Web": {"ability":"Water Bubble","item":"Sitrus Berry","nature":"Quiet","sps":{"hp":32,"at":2,"sa":32},"moves":["Sticky Web","Lunge","Surf","Endeavor"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Water Bubble","item":"Red Card","nature":"Jolly","sps":{"hp":26,"df":8,"sp":32},"moves":["Sticky Web","Liquidation","Scary Face","Endure"]}
   },
   "Golisopod": {
     "OU Swords Dance": {"ability":"Emergency Exit","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Swords Dance","Leech Life","Iron Head","Aqua Jet"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Emergency Exit","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Leech Life","Iron Head","Swords Dance","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Emergency Exit","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Sucker Punch","Leech Life","Swords Dance","Iron Head"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Emergency Exit","item":"Golisopite","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Sucker Punch","Leech Life","Iron Head","Swords Dance"]}
   },
   "Golisopod-Mega": {
     "OU Swords Dance": {"ability":"Tough Claws","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Swords Dance","Leech Life","Iron Head","Aqua Jet"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Tough Claws","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Leech Life","Iron Head","Swords Dance","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Tough Claws","item":"Golisopite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Sucker Punch","Leech Life","Swords Dance","Iron Head"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Tough Claws","item":"Golisopite","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Sucker Punch","Leech Life","Iron Head","Swords Dance"]}
   },
   "Mimikyu": {
     "BSS Reg M-C Swords Dance": {"level":50,"ability":"Disguise","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Play Rough","Shadow Sneak","Shadow Claw"]},
     "BSS Reg M-C Swiss Army Knife (Trick Room Support)": {"level":50,"ability":"Disguise","item":"Life Orb","nature":"Adamant","sps":{"hp":29,"at":30,"df":7},"moves":["Trick Room","Curse","Shadow Sneak","Play Rough"]},
-    "OU Showdown Usage": {"ability":"Disguise","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Play Rough","Shadow Sneak","Swords Dance","Shadow Claw"]}
+    "OU Showdown Usage": {"ability":"Disguise","item":"Red Card","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Play Rough","Shadow Sneak","Swords Dance","Shadow Claw"]}
   },
   "Kommo-o": {
     "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Soundproof","item":"Leftovers","nature":"Modest","sps":{"df":8,"sa":29,"sp":29},"moves":["Clanging Scales","Aura Sphere","Clangorous Soul","Protect"]}
@@ -530,7 +539,7 @@ var SETDEX_CHAMPIONS = {
     "OU Life Orb": {"ability":"Grassy Surge","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
     "OU Terrain Extender": {"ability":"Grassy Surge","item":"Terrain Extender","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
     "VGC 2026 Reg M-C Bulky Offensive": {"level":50,"ability":"Grassy Surge","item":"Miracle Seed","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Fake Out","Grassy Glide","Wood Hammer","High Horsepower"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Grassy Surge","item":"Miracle Seed","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Grassy Glide","U-turn","Wood Hammer","High Horsepower"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Grassy Surge","item":"Miracle Seed","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Grassy Glide","U-turn","High Horsepower","Drum Beating"]}
   },
   "Cinderace": {
     "OU Air Balloon": {"ability":"Libero","item":"Air Balloon","nature":"Jolly","sps":{"at":32,"df":2,"sp":32},"moves":["Pyro Ball","U-turn","High Jump Kick","Court Change"]},
@@ -548,7 +557,7 @@ var SETDEX_CHAMPIONS = {
   "Hatterene": {
     "OU Healing Wish": {"ability":"Magic Bounce","item":"Sitrus Berry","nature":"Bold","sps":{"hp":32,"df":26,"sp":8},"moves":["Healing Wish","Psychic Noise","Draining Kiss","Nuzzle"]},
     "VGC 2026 Reg M-C Trick Room Sweeper": {"level":50,"ability":"Magic Bounce","item":"Life Orb","nature":"Quiet","sps":{"hp":32,"df":2,"sa":32},"moves":["Expanding Force","Trick Room","Dazzling Gleam","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Magic Bounce","item":"Sitrus Berry","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Draining Kiss","Mystical Fire","Psychic Noise","Trick Room"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Magic Bounce","item":"Sitrus Berry","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Trick Room","Draining Kiss","Psychic Noise","Healing Wish"]}
   },
   "Grimmsnarl": {
     "VGC 2026 Reg M-C Prankster Support": {"level":50,"ability":"Prankster","item":"Light Clay","nature":"Careful","sps":{"hp":32,"df":14,"sd":20},"moves":["Light Screen","Reflect","Parting Shot","Spirit Break"]},
@@ -557,7 +566,7 @@ var SETDEX_CHAMPIONS = {
   "Indeedee": {
     "OU Choice Scarf": {"ability":"Psychic Surge","item":"Choice Scarf","nature":"Timid","sps":{"df":2,"sa":32,"sp":32},"moves":["Expanding Force","Hyper Voice","Mystical Fire","Trick"]},
     "VGC 2026 Reg M-C Spread Sweeper": {"level":50,"ability":"Psychic Surge","item":"Choice Scarf","nature":"Modest","sps":{"df":2,"sa":32,"sp":32},"moves":["Expanding Force","Mystical Fire","Trick","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Psychic Surge","item":"Terrain Extender","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Expanding Force","Mystical Fire","Encore","Dazzling Gleam"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Psychic Surge","item":"Choice Scarf","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Expanding Force","Mystical Fire","Encore","Trick"]}
   },
   "Indeedee-F": {
     "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Psychic Surge","item":"Rocky Helmet","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Follow Me","Psychic","Helping Hand","Trick Room"]}
@@ -568,7 +577,7 @@ var SETDEX_CHAMPIONS = {
     "OU Choice Scarf": {"ability":"Clear Body","item":"Choice Scarf","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Draco Meteor","U-turn","Flamethrower"]},
     "OU Dragon Dance": {"ability":"Clear Body","item":"Leftovers","nature":"Adamant","sps":{"at":32,"df":2,"sp":32},"moves":["Dragon Dance","Substitute","Dragon Darts","Phantom Force"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Infiltrator","item":"Life Orb","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Draco Meteor","Shadow Ball","Will-O-Wisp","Protect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Infiltrator","item":"Light Clay","nature":"Timid","sps":{"hp":32,"df":2,"sp":32},"moves":["Shadow Ball","Light Screen","Curse","Draco Meteor"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Infiltrator","item":"Life Orb","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shadow Ball","Draco Meteor","Reflect","Light Screen"]}
   },
   "Basculegion": {
     "VGC 2026 Reg M-C Choice Scarf": {"level":50,"ability":"Adaptability","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Wave Crash","Last Respects","Flip Turn","Aqua Jet"]},
@@ -588,8 +597,7 @@ var SETDEX_CHAMPIONS = {
     "VGC 2026 Reg M-C Focus Sash": {"level":50,"ability":"Poison Touch","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Close Combat","Dire Claw","Fake Out","Protect"]},
     "VGC 2026 Reg M-C Disruptive Support": {"level":50,"ability":"Unburden","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Fake Out","Dire Claw","Close Combat","Protect"]},
     "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Unburden","item":"White Herb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Fake Out","Close Combat","Dire Claw","Protect"]},
-    "BSS Reg M-C Unburden Sweeper": {"level":50,"ability":"Unburden","item":"White Herb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Dire Claw","Close Combat","Throat Chop","Swords Dance"]},
-    "OU Showdown Usage": {"ability":"Unburden","item":"Grassy Seed","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Close Combat","Dire Claw","Swords Dance","Throat Chop"]}
+    "BSS Reg M-C Unburden Sweeper": {"level":50,"ability":"Unburden","item":"White Herb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Dire Claw","Close Combat","Throat Chop","Swords Dance"]}
   },
   "Meowscarada": {
     "OU Choice Scarf": {"ability":"Protean","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Flower Trick","Knock Off","U-turn","Triple Axel"]},
@@ -607,17 +615,17 @@ var SETDEX_CHAMPIONS = {
   "Pawmot": {
     "OU Offensive": {"ability":"Iron Fist","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Close Combat","Ice Punch","Mach Punch"]},
     "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Iron Fist","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Close Combat","Fake Out","Revival Blessing"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Iron Fist","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Revival Blessing","Close Combat","Ice Punch"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Iron Fist","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Revival Blessing","Double Shock","Close Combat","Ice Punch"]}
   },
   "Maushold": {
     "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Friend Guard","item":"Chople Berry","nature":"Timid","sps":{"hp":32,"df":10,"sp":24},"moves":["Super Fang","Follow Me","Feint","Protect"]}
   },
   "Armarouge": {
-    "VGC 2026 Reg M-C Psychic Terrain Attacker": {"level":50,"ability":"Flash Fire","item":"Focus Sash","nature":"Modest","sps":{"df":2,"sa":32,"sp":32},"moves":["Expanding Force","Armor Cannon","Protect","Trick Room"]}
+    "VGC 2026 Reg M-C Psychic Terrain Attacker": {"level":50,"ability":"Flash Fire","item":"Focus Sash","nature":"Modest","sps":{"df":2,"sa":32,"sp":32},"moves":["Expanding Force","Armor Cannon","Protect","Trick Room"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Weak Armor","item":"Focus Sash","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Armor Cannon","Expanding Force","Destiny Bond","Psychic Terrain"]}
   },
   "Ceruledge": {
-    "OU Fast Swords Dance": {"ability":"Weak Armor","item":"Focus Sash","nature":"Jolly","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Swords Dance","Poltergeist","Bitter Blade","Shadow Sneak"]},
-    "OU Bulky Swords Dance": {"ability":"Weak Armor","item":"Shuca Berry","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Swords Dance","Poltergeist","Bitter Blade","Shadow Sneak"]},
+    "OU Swords Dance": {"ability":"Weak Armor","item":"Air Balloon","nature":"Adamant","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Swords Dance","Bitter Blade","Poltergeist","Shadow Sneak"]},
     "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Flash Fire","item":"Colbur Berry","nature":"Adamant","sps":{"hp":32,"at":23,"df":3,"sd":8},"moves":["Bitter Blade","Shadow Sneak","Bulk Up","Protect"]},
     "BSS Reg M-C Focus Sash": {"level":50,"ability":"Weak Armor","item":"Focus Sash","nature":"Adamant","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Shadow Sneak","Poltergeist","Bitter Blade","Swords Dance"]}
   },
@@ -626,15 +634,17 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Special Wall": {"level":50,"ability":"Electromorphosis","item":"Sitrus Berry","nature":"Calm","sps":{"hp":29,"df":4,"sa":2,"sd":28,"sp":3},"moves":["Volt Switch","Parabolic Charge","Soak","Slack Off"]}
   },
   "Scovillain": {
-    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Moody","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Overheat","Giga Drain","Rage Powder","Protect"]}
+    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Moody","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Overheat","Giga Drain","Rage Powder","Protect"]},
+    "OU Showdown Usage": {"ability":"Chlorophyll","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Leech Seed","Protect","Flamethrower","Giga Drain"]}
   },
   "Scovillain-Mega": {
-    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Spicy Spray","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Overheat","Giga Drain","Rage Powder","Protect"]}
+    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Spicy Spray","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":10,"sd":24},"moves":["Overheat","Giga Drain","Rage Powder","Protect"]},
+    "OU Showdown Usage": {"ability":"Spicy Spray","item":"Scovillainite","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Leech Seed","Protect","Flamethrower","Giga Drain"]}
   },
   "Espathra": {
     "OU Calm Mind": {"ability":"Speed Boost","item":"Colbur Berry","nature":"Modest","sps":{"hp":15,"sa":32,"sp":19},"moves":["Calm Mind","Protect","Stored Power","Dazzling Gleam"]},
     "BSS Reg M-C Baton Pass": {"level":50,"ability":"Speed Boost","item":"Sitrus Berry","nature":"Timid","sps":{"hp":32,"df":27,"sp":7},"moves":["Lumina Crash","Calm Mind","Protect","Baton Pass"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Speed Boost","item":"Electric Seed","nature":"Timid","sps":{"hp":32,"df":14,"sd":2,"sp":18},"moves":["Protect","Lumina Crash","Baton Pass","Calm Mind"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Speed Boost","item":"Electric Seed","nature":"Timid","sps":{"hp":32,"df":14,"sd":2,"sp":18},"moves":["Protect","Lumina Crash","Calm Mind","Baton Pass"]}
   },
   "Glimmora": {
     "OU Focus Sash Lead": {"ability":"Toxic Debris","item":"Focus Sash","nature":"Timid","sps":{"sa":32,"sd":2,"sp":32},"moves":["Stealth Rock","Power Gem","Mortal Spin","Earth Power"]},
@@ -670,7 +680,8 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Choice Scarf": {"level":50,"ability":"Good as Gold","item":"Choice Scarf","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Make It Rain","Shadow Ball","Trick","Thunderbolt"]}
   },
   "Sinistcha": {
-    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Hospitality","item":"Colbur Berry","nature":"Bold","sps":{"hp":32,"df":14,"sd":20},"moves":["Rage Powder","Trick Room","Matcha Gotcha","Protect"]}
+    "VGC 2026 Reg M-C Redirection Support": {"level":50,"ability":"Hospitality","item":"Colbur Berry","nature":"Bold","sps":{"hp":32,"df":14,"sd":20},"moves":["Rage Powder","Trick Room","Matcha Gotcha","Protect"]},
+    "OU Showdown Usage": {"ability":"Heatproof","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Matcha Gotcha","Strength Sap","Shadow Ball","Calm Mind"]}
   },
   "Archaludon": {
     "OU Rain Attacker": {"ability":"Stamina","item":"Chople Berry","nature":"Modest","sps":{"hp":26,"sa":32,"sp":8},"moves":["Electro Shot","Draco Meteor","Flash Cannon","Aura Sphere"]},
@@ -682,63 +693,91 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Focus Energy": {"level":50,"ability":"Stamina","item":"Scope Lens","nature":"Modest","sps":{"hp":32,"sa":32,"sp":2},"moves":["Focus Energy","Draco Meteor","Flash Cannon","Thunderbolt"]}
   },
   "Camerupt-Mega": {
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sheer Force","item":"Cameruptite","nature":"Quiet","sps":{"hp":32,"df":2,"sa":32},"moves":["Earth Power","Heat Wave","Protect","Ancient Power"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sheer Force","item":"Cameruptite","nature":"Quiet","sps":{"hp":32,"df":2,"sa":32},"moves":["Earth Power","Protect","Heat Wave","Ancient Power"]}
   },
   "Camerupt": {
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Magma Armor","item":"Cameruptite","nature":"Quiet","sps":{"hp":32,"df":2,"sa":32},"moves":["Earth Power","Heat Wave","Protect","Ancient Power"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Magma Armor","item":"Cameruptite","nature":"Quiet","sps":{"hp":32,"df":2,"sa":32},"moves":["Earth Power","Protect","Heat Wave","Ancient Power"]}
+  },
+  "Drampa": {
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Cloud Nine","item":"Life Orb","nature":"Modest","sps":{"hp":26,"sa":32,"sp":8},"moves":["Protect","Flamethrower","Dragon Pulse","Earth Power"]}
+  },
+  "Garchomp-Mega": {
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sand Force","item":"Garchompite","nature":"Adamant","sps":{"hp":9,"at":20,"sd":22,"sp":15},"moves":["Protect","Rock Slide","Stomping Tantrum","Scale Shot"]}
   },
   "Lucario-Mega-Z": {
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Aura Guard","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Aura Sphere","Flash Cannon","Protect","Detect"]},
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Aura Guard","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dark Pulse","Flash Cannon","Nasty Plot","Vacuum Wave"]}
-  },
-  "Baxcalibur": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Glaive Rush","Ice Shard","Earthquake","Dragon Dance"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Aura Guard","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Aura Sphere","Flash Cannon","Detect","Protect"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Aura Guard","item":"Lucarionite Z","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dark Pulse","Aura Sphere","Vacuum Wave","Nasty Plot"]}
   },
   "Baxcalibur-Mega": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Glaive Rush","Ice Shard","Earthquake","Dragon Dance"]}
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":18,"at":25,"df":1,"sd":17,"sp":5},"moves":["Protect","Glaive Rush","Ice Shard","Swords Dance"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":17,"at":32,"sp":17},"moves":["Earthquake","Ice Shard","Swords Dance","Glaive Rush"]}
   },
-  "Banette-Mega": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Prankster","item":"Banettite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Destiny Bond","Poltergeist","Encore","Shadow Sneak"]}
-  },
-  "Banette": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Insomnia","item":"Banettite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Destiny Bond","Poltergeist","Encore","Shadow Sneak"]}
+  "Baxcalibur": {
+    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":18,"at":25,"df":1,"sd":17,"sp":5},"moves":["Protect","Glaive Rush","Ice Shard","Swords Dance"]},
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Thermal Exchange","item":"Baxcalibrite","nature":"Adamant","sps":{"hp":17,"at":32,"sp":17},"moves":["Earthquake","Ice Shard","Swords Dance","Glaive Rush"]}
   },
   "Vanilluxe": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Snow Warning","item":"Never-Melt Ice","nature":"Modest","sps":{"hp":29,"df":5,"sa":32},"moves":["Ice Shard","Freeze-Dry","Blizzard","Sheer Cold"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Snow Warning","item":"Never-Melt Ice","nature":"Modest","sps":{"hp":29,"df":5,"sa":32},"moves":["Blizzard","Freeze-Dry","Ice Shard","Sheer Cold"]}
+  },
+  "Victreebel-Mega": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Innards Out","item":"Victreebelite","nature":"Rash","sps":{"hp":32,"at":2,"sa":32},"moves":["Strength Sap","Encore","Sludge Bomb","Giga Drain"]}
+  },
+  "Victreebel": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Chlorophyll","item":"Victreebelite","nature":"Rash","sps":{"hp":32,"at":2,"sa":32},"moves":["Strength Sap","Encore","Sludge Bomb","Giga Drain"]}
   },
   "Empoleon": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Competitive","item":"Leftovers","nature":"Modest","sps":{"hp":22,"df":22,"sd":22},"moves":["Yawn","Ice Beam","Flip Turn","Stealth Rock"]},
-    "OU Showdown Usage": {"ability":"Competitive","item":"Shuca Berry","nature":"Modest","sps":{"hp":20,"sa":32,"sp":14},"moves":["Surf","Ice Beam","Vacuum Wave","Stealth Rock"]}
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Competitive","item":"Leftovers","nature":"Sassy","sps":{"hp":32,"df":12,"sd":22},"moves":["Yawn","Flip Turn","Stealth Rock","Ice Beam"]},
+    "OU Showdown Usage": {"ability":"Competitive","item":"Shuca Berry","nature":"Calm","sps":{"hp":32,"sa":2,"sd":32},"moves":["Surf","Roost","Flash Cannon","Ice Beam"]}
   },
-  "Scolipede": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Speed Boost","item":"Focus Sash","nature":"Jolly","sps":{"hp":26,"at":19,"sp":21},"moves":["Baton Pass","Iron Defense","Earthquake","Rock Slide"]}
+  "Banette-Mega": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Prankster","item":"Banettite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Destiny Bond","Poltergeist","Shadow Sneak","Encore"]}
   },
-  "Zoroark-Hisui": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Illusion","item":"Focus Sash","nature":"Hasty","sps":{"at":2,"sa":32,"sp":32},"moves":["Icy Wind","Focus Blast","Shadow Ball","Shadow Sneak"]},
-    "OU Showdown Usage": {"ability":"Illusion","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Flamethrower","Hyper Voice","Shadow Ball","Bitter Malice"]}
+  "Banette": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Insomnia","item":"Banettite","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Destiny Bond","Poltergeist","Shadow Sneak","Encore"]}
   },
-  "Tinkaton": {
-    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Mold Breaker","item":"Air Balloon","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Gigaton Hammer","Encore","Thunder Wave","Knock Off"]}
+  "Heracross-Mega": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Skill Link","item":"Heracronite","nature":"Adamant","sps":{"hp":32,"at":5,"df":13,"sd":16},"moves":["Close Combat","Bullet Seed","Rock Blast","Earthquake"]}
+  },
+  "Heracross": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Swarm","item":"Heracronite","nature":"Adamant","sps":{"hp":32,"at":5,"df":13,"sd":16},"moves":["Close Combat","Bullet Seed","Rock Blast","Earthquake"]}
+  },
+  "Slowbro": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Regenerator","nature":"Bold","sps":{"hp":32,"df":32,"sa":2},"moves":["Slack Off","Foul Play","Yawn","Psychic"]}
+  },
+  "Polteageist": {
+    "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Weak Armor","item":"Focus Sash","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Shell Smash","Shadow Ball","Stored Power","Baton Pass"]}
   },
   "Goodra-Hisui": {
     "OU Showdown Usage": {"ability":"Gooey","item":"Leftovers","nature":"Quiet","sps":{"hp":32,"at":2,"sa":32},"moves":["Draco Meteor","Flash Cannon","Dragon Tail","Knock Off"]}
   },
+  "Zoroark-Hisui": {
+    "OU Showdown Usage": {"ability":"Illusion","item":"Focus Sash","nature":"Timid","sps":{"hp":1,"sa":32,"sd":1,"sp":32},"moves":["Hyper Voice","Flamethrower","Bitter Malice","U-turn"]}
+  },
+  "Azumarill": {
+    "OU Showdown Usage": {"ability":"Huge Power","item":"Life Orb","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Aqua Jet","Play Rough","Liquidation","Knock Off"]}
+  },
+  "Houndstone": {
+    "OU Showdown Usage": {"ability":"Sand Rush","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Shadow Sneak","Will-O-Wisp","Pain Split"]}
+  },
+  "Sableye-Mega": {
+    "OU Showdown Usage": {"ability":"Magic Bounce","item":"Sablenite","nature":"Careful","sps":{"hp":32,"df":2,"sd":32},"moves":["Will-O-Wisp","Recover","Knock Off","Protect"]}
+  },
+  "Kleavor": {
+    "OU Showdown Usage": {"ability":"Sharpness","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Stone Axe","U-turn","Close Combat","X-Scissor"]}
+  },
   "Decidueye-Hisui": {
     "OU Showdown Usage": {"ability":"Scrappy","item":"Rocky Helmet","nature":"Impish","sps":{"hp":32,"at":2,"df":32},"moves":["Triple Arrows","Defog","Roost","U-turn"]}
   },
-  "Kleavor": {
-    "OU Showdown Usage": {"ability":"Sharpness","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Stone Axe","Close Combat","U-turn","X-Scissor"]}
+  "Weavile": {
+    "OU Showdown Usage": {"ability":"Pressure","item":"Never-Melt Ice","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Knock Off","Ice Shard","Triple Axel","Swords Dance"]}
   },
-  "Azumarill": {
-    "OU Showdown Usage": {"ability":"Huge Power","item":"Sitrus Berry","nature":"Adamant","sps":{"hp":31,"at":32,"sd":3},"moves":["Aqua Jet","Play Rough","Liquidation","Belly Drum"]}
+  "Vaporeon": {
+    "OU Showdown Usage": {"ability":"Water Absorb","item":"Sitrus Berry","nature":"Relaxed","sps":{"hp":32,"df":32,"sd":2},"moves":["Wish","Protect","Scald","Flip Turn"]}
   },
-  "Houndstone": {
-    "OU Showdown Usage": {"ability":"Sand Rush","item":"Spell Tag","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Shadow Sneak","Will-O-Wisp","Play Rough"]}
+  "Feraligatr-Mega": {
+    "OU Showdown Usage": {"ability":"Dragonize","item":"Feraligite","nature":"Jolly","sps":{"at":32,"sd":2,"sp":32},"moves":["Liquidation","Aqua Jet","Double-Edge","Dragon Dance"]}
   },
-  "Slurpuff": {
-    "OU Showdown Usage": {"ability":"Unburden","item":"Sitrus Berry","nature":"Jolly","sps":{"hp":32,"at":2,"sp":32},"moves":["Sticky Web","Endeavor","Flamethrower","Dazzling Gleam"]}
-  },
-  "Ninetales": {
-    "OU Showdown Usage": {"ability":"Drought","item":"Heat Rock","nature":"Timid","sps":{"hp":1,"sa":32,"sd":1,"sp":32},"moves":["Encore","Healing Wish","Weather Ball","Scorching Sands"]}
+  "Feraligatr": {
+    "OU Showdown Usage": {"ability":"Torrent","item":"Feraligite","nature":"Jolly","sps":{"at":32,"sd":2,"sp":32},"moves":["Liquidation","Aqua Jet","Double-Edge","Dragon Dance"]}
   }
 };

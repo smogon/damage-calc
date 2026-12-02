@@ -1041,7 +1041,8 @@ var SETDEX_DPP = {
   },
   "Jynx": {
     "NU Lead": {"ability":"Forewarn","item":"Focus Sash","nature":"Timid","evs":{"hp":4,"sa":252,"sp":252},"moves":["Ice Beam","Lovely Kiss","Psychic","Taunt"]},
-    "NU Nasty Plot": {"ability":"Forewarn","item":"Leftovers","nature":"Timid","evs":{"hp":4,"sa":252,"sp":252},"moves":["Ice Beam","Nasty Plot","Lovely Kiss","Substitute"]}
+    "NU Nasty Plot": {"ability":"Forewarn","item":"Leftovers","nature":"Timid","evs":{"hp":4,"sa":252,"sp":252},"moves":["Ice Beam","Nasty Plot","Lovely Kiss","Substitute"]},
+    "UU Showdown Usage": {"ability":"Forewarn","item":"Choice Scarf","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Psychic","Trick","Blizzard","Focus Blast"]}
   },
   "Electabuzz": {
     "UU Life Orb": {"ability":"Static","item":"Life Orb","nature":"Hasty","ivs":{"hp":29,"at":30,"sa":30},"evs":{"at":4,"sa":252,"sp":252},"moves":["Thunderbolt","Hidden Power Grass","Cross Chop","Psychic"]},
@@ -2155,7 +2156,8 @@ var SETDEX_DPP = {
     "Doubles OU Showdown Usage": {"ability":"Inner Focus","item":"Damp Rock","nature":"Timid","evs":{"hp":248,"sa":8,"sp":252},"moves":["Follow Me","Helping Hand","Rain Dance","Aura Sphere"]}
   },
   "Hippopotas": {
-    "LC Lead": {"level":5,"ability":"Sand Stream","item":"Oran Berry","nature":"Impish","evs":{"hp":212,"at":36,"df":212,"sd":36},"moves":["Stealth Rock","Earthquake","Crunch","Slack Off"]}
+    "LC Lead": {"level":5,"ability":"Sand Stream","item":"Oran Berry","nature":"Impish","evs":{"hp":212,"at":36,"df":212,"sd":36},"moves":["Stealth Rock","Earthquake","Crunch","Slack Off"]},
+    "UU Showdown Usage": {"ability":"Sand Stream","item":"Leftovers","nature":"Impish","evs":{"hp":252,"df":20,"sd":236},"moves":["Stealth Rock","Earthquake","Slack Off","Roar"]}
   },
   "Hippowdon": {
     "OU Physically Defensive": {"ability":"Sand Stream","item":"Leftovers","nature":"Impish","evs":{"hp":252,"at":4,"df":252},"moves":["Stealth Rock","Slack Off","Earthquake","Roar"]},
@@ -2372,6 +2374,9 @@ var SETDEX_DPP = {
     "Ubers SubSeed": {"ability":"Serene Grace","item":"Leftovers","nature":"Timid","evs":{"hp":4,"sa":252,"sp":252},"moves":["Substitute","Leech Seed","Seed Flare","Air Slash"]},
     "Ubers Life Orb": {"ability":"Serene Grace","item":"Life Orb","nature":"Timid","ivs":{"at":30,"df":30},"evs":{"sa":252,"sd":4,"sp":252},"moves":["Seed Flare","Air Slash","Earth Power","Hidden Power Ice"]},
     "Ubers Choice Specs": {"ability":"Serene Grace","item":"Choice Specs","nature":"Timid","ivs":{"at":30,"df":30},"evs":{"hp":4,"sa":252,"sp":252},"moves":["Seed Flare","Air Slash","Earth Power","Hidden Power Ice"]}
+  },
+  "Shroomish": {
+    "UU Showdown Usage": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Calm","evs":{"hp":252,"sd":252,"sp":4},"moves":["Leech Seed","Protect","Substitute","Sludge Bomb"]}
   },
   "Meowth": {
     "LC Showdown Usage": {"level":5,"ability":"Technician","item":"Focus Sash","nature":"Jolly","evs":{"at":236,"df":76,"sp":196},"moves":["Fake Out","Bite","Aerial Ace","U-turn"]}
