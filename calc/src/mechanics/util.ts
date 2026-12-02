@@ -261,39 +261,33 @@ export function checkDownload(source: Pokemon, target: Pokemon, wonderRoomActive
   }
 }
 
-export function checkIntrepidSword(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
-    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-  }
-}
-
-export function checkDauntlessShield(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-  }
-}
-
 export function checkWindRider(source: Pokemon, attackingSide: Side) {
   if (source.hasAbility('Wind Rider') && attackingSide.isTailwind) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
   }
 }
 
-export function checkEmbody(source: Pokemon, gen: Generation) {
-  if (gen.num < 9) return;
-  switch (source.ability) {
-  case 'Embody Aspect (Cornerstone)':
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-    break;
-  case 'Embody Aspect (Hearthflame)':
+export function checkEntryBoostAbilities(source: Pokemon, gen: Generation) {
+  if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-    break;
-  case 'Embody Aspect (Teal)':
+  } else if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Embody Aspect (Teal)') && source.named('Ogerpon-Teal-Tera')) {
     source.boosts.spe = Math.min(6, source.boosts.spe + 1);
-    break;
-  case 'Embody Aspect (Wellspring)':
+  } else if (
+    source.hasAbility('Embody Aspect (Hearthflame)') && source.named('Ogerpon-Hearthflame-Tera')
+  ) {
+    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+  } else if (
+    source.hasAbility('Embody Aspect (Wellspring)') && source.named('Ogerpon-Wellspring-Tera')
+  ) {
     source.boosts.spd = Math.min(6, source.boosts.spd + 1);
-    break;
+  } else if (
+    source.hasAbility('Embody Aspect (Cornerstone)') && source.named('Ogerpon-Cornerstone-Tera')
+  ) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Special Order')) {
+    source.boosts.spa = Math.min(6, source.boosts.spa + 1);
   }
 }
 

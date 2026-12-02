@@ -17,13 +17,11 @@ import {Result} from '../result';
 import {
   chainMods,
   checkAirLock,
-  checkDauntlessShield,
   checkDownload,
-  checkEmbody,
+  checkEntryBoostAbilities,
   checkForecast,
   checkInfiltrator,
   checkIntimidate,
-  checkIntrepidSword,
   checkItem,
   checkMultihitBoost,
   checkSeedBoost,
@@ -70,10 +68,8 @@ export function calculateSMSSSV(
   checkRawStatChanges(defender, field.defenderSide.isPowerTrick, field.isWonderRoom);
   checkSeedBoost(attacker, field);
   checkSeedBoost(defender, field);
-  checkDauntlessShield(attacker, gen);
-  checkDauntlessShield(defender, gen);
-  checkEmbody(attacker, gen);
-  checkEmbody(defender, gen);
+  checkEntryBoostAbilities(attacker, gen);
+  checkEntryBoostAbilities(defender, gen);
 
   computeFinalStats(gen, attacker, defender, field, 'def', 'spd', 'spe');
 
@@ -81,9 +77,6 @@ export function calculateSMSSSV(
   checkIntimidate(gen, defender, attacker);
   checkDownload(attacker, defender, field.isWonderRoom);
   checkDownload(defender, attacker, field.isWonderRoom);
-  checkIntrepidSword(attacker, gen);
-  checkIntrepidSword(defender, gen);
-
   checkWindRider(attacker, field.attackerSide);
   checkWindRider(defender, field.defenderSide);
 
@@ -1646,8 +1639,9 @@ export function calculateDfModsSMSSSV(
   }
 
   if ((defender.hasItem('Eviolite') &&
-      (defender.name === 'Dipplin' || gen.species.get(toID(defender.name))?.nfe)) ||
-      (!hitsPhysical && defender.hasItem('Assault Vest'))) {
+    gen.species.get(toID(defender.name))?.nfe) ||
+    (!hitsPhysical && defender.hasItem('Assault Vest'))
+  ) {
     dfMods.push(6144);
     desc.defenderItem = defender.item;
   } else if (
