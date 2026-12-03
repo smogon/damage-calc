@@ -1639,6 +1639,7 @@ function clearField() {
 	$("#powerSpotR").prop("checked", false);
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
+	$(".boost-all").prop("checked", false);
 	$("input:checkbox[name='terrain']").prop("checked", false);
 }
 

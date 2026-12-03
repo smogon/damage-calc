@@ -431,6 +431,9 @@ th {
     width: 4em;
 }
 .btn-xsmall {
+    width: 2em;
+}
+.btn-xxsmall {
     width: 1em;
 }
 .btn-left {
