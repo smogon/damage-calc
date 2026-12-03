@@ -171,12 +171,12 @@ function findDamageResult(resultMoveObj) {
 }
 
 $(".boost-all").bind("keyup change", function () {
-	$("input:checkbox[name=" + $(this).attr("name") +"]").not(this).prop("checked", false);
+	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
 });
 
 function calculateAllMoves(gen, p1, p1field, p2, p2field) {
-	const p1AllStatsBoost = $("input:checkbox[name='boostAllStatsL']:checked").val() || 0;
-	const p2AllStatsBoost = $("input:checkbox[name='boostAllStatsR']:checked").val() || 0;
+	var p1AllStatsBoost = $("input:checkbox[name='boostAllStatsL']:checked").val() || 0;
+	var p2AllStatsBoost = $("input:checkbox[name='boostAllStatsR']:checked").val() || 0;
 	for (var stat in p1.boosts) {
 		if (stat === 'hp') continue;
 		p1.boosts[stat] = Math.min(6, p1.boosts[stat] + p1AllStatsBoost);
