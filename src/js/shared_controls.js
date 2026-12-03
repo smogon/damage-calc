@@ -446,6 +446,9 @@ function autosetTerrain(ability, i) {
 	}
 }
 
+$(".terrain-trigger, .boost-all").bind("keyup change", function () {
+	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
+});
 
 $(".status").bind("keyup change", function () {
 	if ($(this).val() === 'Badly Poisoned') {
@@ -1822,7 +1825,6 @@ function getTerrainEffects() {
 		}
 		break;
 	default:
-		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
 		if ($(this).prop("checked") && $(this).val() === "Electric") {
 			// need to enable status because it may be disabled by Misty Terrain before.
 			$("#p1").find(".status").prop("disabled", false);

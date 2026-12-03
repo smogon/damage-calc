@@ -170,10 +170,6 @@ function findDamageResult(resultMoveObj) {
 	}
 }
 
-$(".boost-all").bind("keyup change", function () {
-	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
-});
-
 function calculateAllMoves(gen, p1, p1field, p2, p2field) {
 	var p1AllStatsBoost = $("input:checkbox[name='boostAllStatsL']:checked").val() || 0;
 	var p2AllStatsBoost = $("input:checkbox[name='boostAllStatsR']:checked").val() || 0;
