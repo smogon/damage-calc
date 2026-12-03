@@ -935,9 +935,9 @@ export function calculateAtModsChampions(
   ) {
     atMods.push(6144);
     desc.attackerAbility = attacker.ability;
-  } else if (attacker.hasAbility('Flash Fire') && attacker.abilityOn && move.hasType('Fire')) {
+  } else if (field.attackerSide.isFireBoost && move.hasType('Fire')) {
     atMods.push(6144);
-    desc.attackerAbility = 'Flash Fire';
+    desc.isFireBoost = true;
   } else if (
     (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
     (attacker.hasAbility('Fire Mane') && move.hasType('Fire'))

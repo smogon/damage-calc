@@ -87,6 +87,7 @@ export class Side implements State.Side {
   isSaltCured: boolean;
   isForesight: boolean;
   isCharge: boolean;
+  isFireBoost: boolean;
   isTailwind: boolean;
   isHelpingHand: boolean;
   isFlowerGift: boolean;
@@ -114,6 +115,7 @@ export class Side implements State.Side {
     this.isSaltCured = !!side.isSaltCured;
     this.isForesight = !!side.isForesight;
     this.isCharge = !!side.isCharge;
+    this.isFireBoost = !!side.isFireBoost;
     this.isTailwind = !!side.isTailwind;
     this.isHelpingHand = !!side.isHelpingHand;
     this.isFlowerGift = !!side.isFlowerGift;
