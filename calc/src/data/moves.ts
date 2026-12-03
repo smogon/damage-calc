@@ -4992,8 +4992,6 @@ const CHAMPIONS_LIST = Object.keys(SV).filter(m => ![
   'Confusion',
   'Constrict',
   'Continental Crush',
-  'Conversion',
-  'Conversion 2',
   'Core Enforcer',
   'Corkscrew Crash',
   'Crafty Shield',

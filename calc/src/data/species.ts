@@ -10732,6 +10732,7 @@ const CHAMPIONS_LIST = [
   'Politoed',
   'Polteageist',
   'Polteageist-Antique',
+  'Porygon-Z',
   'Primarina',
   'Pyroar',
   'Pyroar-Mega',
