@@ -674,10 +674,10 @@ export function getStatDescriptionText(
   //  decoding what checkRawStatChanges does
   const nature = gen.natures.get(toID(pokemon.nature))!;
   let desc = pokemon.evs[stat] +
-    (stat === 'hp' || nature.plus === nature.minus ? ''
-    : nature.plus === stat ? '+'
-    : nature.minus === stat ? '-'
-    : '') + ' ' + Stats.displayStat(initialStat);
+    (stat === 'hp' || nature.plus === nature.minus ? ' '
+    : nature.plus === stat ? '+ '
+    : nature.minus === stat ? '- '
+    : ' ') + Stats.displayStat(initialStat);
   if (stat !== initialStat) desc += ' (' + Stats.displayStat(stat) + ')';
   const iv = pokemon.ivs[stat];
   if (iv !== 31) desc += ` ${iv} IVs`;
