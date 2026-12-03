@@ -1274,13 +1274,11 @@ function createField() {
 	var isWonderRoom = $("#wonderroom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
-	var weather;
+	var weather = $("input:radio[name='weather']:checked").val();
 	var spikes;
 	if (gen === 2) {
 		spikes = [$("#gscSpikesL").prop("checked") ? 1 : 0, $("#gscSpikesR").prop("checked") ? 1 : 0];
-		weather = $("input:radio[name='gscWeather']:checked").val();
 	} else {
-		weather = $("input:radio[name='weather']:checked").val();
 		spikes = [~~$("input:radio[name='spikesL']:checked").val(), ~~$("input:radio[name='spikesR']:checked").val()];
 	}
 	var steelsurge = [$("#steelsurgeL").prop("checked"), $("#steelsurgeR").prop("checked")];
@@ -1581,7 +1579,6 @@ $(".notation").change(function () {
 function clearField() {
 	$("#singles-format").prop("checked", true);
 	$("#clear").prop("checked", true);
-	$("#gscClear").prop("checked", true);
 	$("#magicroom").prop("checked", false);
 	$("#wonderroom").prop("checked", false);
 	$("#gravity").prop("checked", false);
