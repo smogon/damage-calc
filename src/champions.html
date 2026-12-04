@@ -582,10 +582,14 @@
                 </div>
                 <div aria-labelledby="selectTerrainInstruction" role="group" title="Select the current terrain.">
                     <span class="visually-hidden" id="selectTerrainInstruction">Select the current terrain.</span>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Electric" id="electric" /><label class="btn btn-left" for="electric">Electric</label>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Grassy" id="grassy" /><label class="btn btn-mid" for="grassy">Grassy</label>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" /><label class="btn btn-mid" for="misty">Misty</label>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" /><label class="btn btn-xxxwide btn-right" for="psychic">Psychic Terrain</label>
+                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Electric" id="electric" />
+                    <label class="btn btn-left" for="electric">Electric</label>
+                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Grassy" id="grassy" />
+                    <label class="btn btn-mid" for="grassy">Grassy</label>
+                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" />
+                    <label class="btn btn-mid" for="misty">Misty</label>
+                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" />
+                    <label class="btn btn-xxxwide btn-right" for="psychic">Psychic Terrain</label>
                 </div>
                 <hr />
                 <div aria-labelledby="selectWeatherInstruction" role="radiogroup">
@@ -640,11 +644,11 @@
                             <div hidden id="selectSpikeInstruction">Are there Spikes on this side of the field?</div>
                             <td><div aria-labelledby="selectSpikeInstruction" class="left" role="radiogroup" title="Are there Spikes on this side of the field?">
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="0" id="spikesL0" checked="checked" />
-                                <label class="btn btn-xsmall btn-left" for="spikesL0">0</label>
+                                <label class="btn btn-xxsmall btn-left" for="spikesL0">0</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="1" id="spikesL1" />
-                                <label class="btn btn-xsmall btn-mid" for="spikesL1">1</label>
+                                <label class="btn btn-xxsmall btn-mid" for="spikesL1">1</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="2" id="spikesL2" />
-                                <label class="btn btn-xsmall btn-mid" for="spikesL2">2</label>
+                                <label class="btn btn-xxsmall btn-mid" for="spikesL2">2</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="3" id="spikesL3" />
                                 <label class="btn btn-wide btn-right" for="spikesL3">3 Spikes</label>
                             </div></td>
@@ -652,11 +656,11 @@
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="3" id="spikesR3" />
                                 <label class="btn btn-wide btn-left" for="spikesR3">3 Spikes</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="2" id="spikesR2" />
-                                <label class="btn btn-xsmall btn-mid" for="spikesR2">2</label>
+                                <label class="btn btn-xxsmall btn-mid" for="spikesR2">2</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="1" id="spikesR1" />
-                                <label class="btn btn-xsmall btn-mid" for="spikesR1">1</label>
+                                <label class="btn btn-xxsmall btn-mid" for="spikesR1">1</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="0" id="spikesR0" checked="checked" />
-                                <label class="btn btn-xsmall btn-right" for="spikesR0">0</label>
+                                <label class="btn btn-xxsmall btn-right" for="spikesR0">0</label>
                             </div></td>
                         </tr>
                         <tr>
@@ -730,6 +734,17 @@
                                 <label class="btn btn-wide" for="chargeR">Charge</label>
                             </div></td>
                         </tr>
+                        <tr class="gen-specific g0">
+                            <td><div class="left" title="Has this Pok&eacute;mon previously activated the Flash Fire ability?">
+                                <div hidden id="selectRevealInstruction">Has this Pok&eacute;mon previously activated the Flash Fire ability?</div>
+                                <input aria-describedby="selectRevealInstruction" class="visually-hidden calc-trigger" type="checkbox" id="fireBoostL" />
+                                <label class="btn btn-wide" for="fireBoostL">Flash Fire</label>
+                            </div></td>
+                            <td><div class="right" title="Has this Pok&eacute;mon previously activated the Flash Fire ability?">
+                                <input aria-describedby="selectRevealInstruction" class="visually-hidden calc-trigger" type="checkbox" id="fireBoostR" />
+                                <label class="btn btn-wide" for="fireBoostR">Flash Fire</label>
+                            </div></td>
+                        </tr>
                         <tr>
                             <td><div class="left" title="Has this Pok&eacute;mon's power been boosted by an ally's Helping Hand?">
                                 <div hidden id="selectHelpingHandInstruction">Has this Pok&eacute;mon's power been boosted by an ally's Helping Hand?</div>
@@ -786,14 +801,18 @@
                             </div></td>
                         </tr>
                         <tr>
-                          <td><div class="left" title="Has the Pok&eacute;mon boosted all its stats one stage?">
-                              <div hidden id="selectStatBoostInstruction">Has the Pok&eacute;mon boosted all its stats one stage?</div>
-                                <input aria-describedby="selectStatBoostInstruction" class="visually-hidden calc-trigger" type="checkbox" id="StatBoostL" />
-                                <label class="btn btn-xxwide" for="StatBoostL">+1 All Stats</label>
+                          <td><div class="left" aria-labelledby="selectBoostAllStatsInstruction" title="Has the Pok&eacute;mon boosted all of its stats at once?">
+                              <div hidden id="selectBoostAllStatsInstruction">Has the Pok&eacute;mon boosted all of its stats at once?</div>
+                                <input class="visually-hidden boost-all calc-trigger" type="checkbox" name="boostAllStatsL" value="1" id="boostAllStatsL1" />
+                                <label class="btn btn-xsmall btn-left" for="boostAllStatsL1">+1</label>
+                                <input class="visually-hidden boost-all calc-trigger" type="checkbox" name="boostAllStatsL" value="2" id="boostAllStatsL2" />
+                                <label class="btn btn-wide btn-right" for="boostAllStatsL2">+2 All Stats</label>
                               </div></td>
-                            <td><div class="right" title="Has the Pok&eacute;mon boosted all its stats one stage?">
-                                <input aria-describedby="selectStatBoostInstruction" class="visually-hidden calc-trigger" type="checkbox" id="StatBoostR" />
-                                <label class="btn btn-xxwide" for="StatBoostR">+1 All Stats</label>
+                            <td><div class="right" aria-labelledby="selectBoostAllStatsInstruction" title="Has the Pok&eacute;mon boosted all its stats one stage?">
+                                <input class="visually-hidden boost-all calc-trigger" type="checkbox" name="boostAllStatsR" value="2" id="boostAllStatsR2" />
+                                <label class="btn btn-wide btn-left" for="boostAllStatsR2">+2 All Stats</label>
+                                <input class="visually-hidden boost-all calc-trigger" type="checkbox" name="boostAllStatsR" value="1" id="boostAllStatsR1" />
+                                <label class="btn btn-xsmall btn-right" for="boostAllStatsR1">+1</label>
                             </div></td>
                         </tr>
                         <tr>

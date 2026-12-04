@@ -446,6 +446,9 @@ function autosetTerrain(ability, i) {
 	}
 }
 
+$(".terrain-trigger, .boost-all").bind("keyup change", function () {
+	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
+});
 
 $(".status").bind("keyup change", function () {
 	if ($(this).val() === 'Badly Poisoned') {
@@ -1295,6 +1298,7 @@ function createField() {
 	var isSaltCured = [$("#saltCureL").prop("checked"), $("#saltCureR").prop("checked")];
 	var isForesight = [$("#foresightL").prop("checked"), $("#foresightR").prop("checked")];
 	var isCharge = [$("#chargeL").prop("checked"), $("#chargeR").prop("checked")];
+	var isFireBoost = [$("#fireBoostL").prop("checked"), $("#fireBoostR").prop("checked")];
 	var isHelpingHand = [$("#helpingHandL").prop("checked"), $("#helpingHandR").prop("checked")];
 	var isTailwind = [$("#tailwindL").prop("checked"), $("#tailwindR").prop("checked")];
 	var isFlowerGift = [$("#flowerGiftL").prop("checked"), $("#flowerGiftR").prop("checked")];
@@ -1324,6 +1328,7 @@ function createField() {
 			isSaltCured: isSaltCured[i],
 			isForesight: isForesight[i],
 			isCharge: isCharge[i],
+			isFireBoost: isFireBoost[i],
 			isTailwind: isTailwind[i],
 			isHelpingHand: isHelpingHand[i],
 			isFlowerGift: isFlowerGift[i],
@@ -1616,6 +1621,10 @@ function clearField() {
 	$("#saltCureR").prop("checked", false);
 	$("#foresightL").prop("checked", false);
 	$("#foresightR").prop("checked", false);
+	$("#chargeL").prop("checked", false);
+	$("#chargeR").prop("checked", false);
+	$("#fireBoostL").prop("checked", false);
+	$("#fireBoostR").prop("checked", false);
 	$("#helpingHandL").prop("checked", false);
 	$("#helpingHandR").prop("checked", false);
 	$("#tailwindL").prop("checked", false);
@@ -1630,6 +1639,7 @@ function clearField() {
 	$("#powerSpotR").prop("checked", false);
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
+	$(".boost-all").prop("checked", false);
 	$("input:checkbox[name='terrain']").prop("checked", false);
 }
 
@@ -1812,7 +1822,6 @@ function getTerrainEffects() {
 		}
 		break;
 	default:
-		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
 		if ($(this).prop("checked") && $(this).val() === "Electric") {
 			// need to enable status because it may be disabled by Misty Terrain before.
 			$("#p1").find(".status").prop("disabled", false);

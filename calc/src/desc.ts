@@ -44,6 +44,7 @@ export interface RawDesc {
   isBattery?: boolean;
   isPowerSpot?: boolean;
   isCharge?: boolean;
+  isFireBoost?: boolean;
   isWonderRoom?: boolean;
   isSwitching?: 'out' | 'in';
   moveBP?: number;
@@ -1026,7 +1027,10 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
     output += 'switching boosted ';
   }
   if (description.isCharge) {
-    output += 'Charge boosted ';
+    output += 'Charged ';
+  }
+  if (description.isFireBoost) {
+    output += 'Flash Fire boosted ';
   }
   output += description.moveName + ' ';
   if (description.moveBP && description.moveType) {
