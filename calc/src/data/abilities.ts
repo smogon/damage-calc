@@ -369,7 +369,6 @@ const CHAMPIONS = SV.filter(a => ![
   'Defeatist',
   'Delta Stream',
   'Desolate Land',
-  'Download',
   'Dragon\'s Maw',
   'Embody Aspect',
   'Flare Boost',
