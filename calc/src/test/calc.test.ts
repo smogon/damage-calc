@@ -287,7 +287,7 @@ describe('calc', () => {
           );
         });
       } else {
-        test(`Iron Ball Should negate damage nullifiers (gen ${gen})`, () => {
+        test(`Iron Ball should negate damage nullifiers (gen ${gen})`, () => {
           const result = calculate(Pokemon('Vibrava'), zapdos, Move('Earthquake'));
           expect(result.range()).toEqual([93, 109]);
           expect(result.desc()).toBe(
@@ -295,7 +295,7 @@ describe('calc', () => {
           );
         });
       }
-      test(`Iron Ball negates levitate (gen ${gen})`, () => {
+      test(`Iron Ball negates Levitate (gen ${gen})`, () => {
         const result = calculate(Pokemon('Poliwrath'), Pokemon('Mismagius', {item: 'Iron Ball'}), Move('Mud Shot'));
         expect(result.range()).toEqual([29, 35]);
         expect(result.desc()).toBe(
@@ -309,7 +309,7 @@ describe('calc', () => {
       const dragonite1 = Pokemon('Dragonite', {ability: 'Multiscale', curHP: 69});
       const dragonite2 = Pokemon('Dragonite', {ability: 'Shadow Shield', item: 'Heavy-Duty Boots'});
       if (gen > 7) {
-        test(`Multiscale and Shadow Shield halves damage even if there are hazzards if holding Heavy-Duty Boots (gen ${gen})`, () => {
+        test(`Multiscale and Shadow Shield halve damage even if there are hazards when holding Heavy-Duty Boots (gen ${gen})`, () => {
           const field = Field({defenderSide: {isSR: true}});
           const result = calculate(Pokemon('Abomasnow'), dragonite2, Move('Blizzard'), field);
           expect(result.range()).toEqual([222, 264]);
@@ -855,27 +855,19 @@ describe('calc', () => {
         const pokemon = Pokemon('Perrserker', {
           ability: 'Battle Armor',
         });
-
         const move = Move('Iron Head');
-
         let result = calculate(pokemon, pokemon, move);
-
         expect(result.desc()).toBe(
           '0 Atk Perrserker Iron Head vs. 0 HP / 0 Def Perrserker: 46-55 (16.3 - 19.5%) -- possible 6HKO'
         );
 
         const field = Field({attackerSide: {isSteelySpirit: true}});
-
         result = calculate(pokemon, pokemon, move, field);
-
         expect(result.desc()).toBe(
           '0 Atk Perrserker with an ally\'s Steely Spirit Iron Head vs. 0 HP / 0 Def Perrserker: 70-83 (24.9 - 29.5%) -- 99.9% chance to 4HKO'
         );
-
         pokemon.ability = 'Steely Spirit' as AbilityName;
-
         result = calculate(pokemon, pokemon, move, field);
-
         expect(result.desc()).toBe(
           '0 Atk Steely Spirit Perrserker with an ally\'s Steely Spirit Iron Head vs. 0 HP / 0 Def Perrserker: 105-124 (37.3 - 44.1%) -- guaranteed 3HKO'
         );
@@ -1200,7 +1192,7 @@ describe('calc', () => {
         result = calculate(pinsir, gengar, earthquake);
         expect(result.range()).toEqual([1054, 1240]);
       });
-      test('Technicain boost should happen before boosting items', () => {
+      test('Technician boost should happen before boosting items', () => {
         const scizor = Pokemon('Scizor', {
           item: 'Insect Plate',
           ability: 'Technician',
@@ -1591,7 +1583,7 @@ describe('calc', () => {
           '0 Atk Supreme Overlord 5 allies fainted Kingambit Iron Head vs. 0 HP / 0 Def Aggron: 100-118 (35.5 - 41.9%) -- guaranteed 3HKO'
         );
       });
-      test('Electro Drift/Collision Course boost on Super Effective hits', () => {
+      test('Electro Drift/Collision Course boost damage on Super Effective hits', () => {
         const attacker = Pokemon('Arceus'); // same stats in each offense, does not get stab on fighting or electric
         let defender = Pokemon('Mew'); // neutral to both
         const calc = (move = Move('Electro Drift')) => calculate(attacker, defender, move).range();
@@ -1688,7 +1680,7 @@ describe('calc', () => {
         const poltergeist = calculate(attacker, defender, Move('Poltergeist'), field);
         expect(poltergeist.move.bp).toBe(110);
       });
-      test('Revelation Dance should change type if Pokemon Terastallized', () => {
+      test('Revelation Dance should change type if the user is Terastallized', () => {
         const attacker = Pokemon('Oricorio-Pom-Pom');
         const defender = Pokemon('Sandaconda');
         let result = calculate(attacker, defender, Move('Revelation Dance'));
