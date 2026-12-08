@@ -2411,7 +2411,7 @@ var SETDEX_SM = {
     "1v1 Mon of Steel (Stall)": {"ability":"Clear Body","item":"Leftovers","nature":"Calm","evs":{"hp":248,"df":172,"sd":88},"moves":["Amnesia","Iron Defense","Rest","Seismic Toss"]}
   },
   "Latias": {
-    "OU Utility": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Ice Beam","Hidden Power Ground","Thunder Wave","Roost"]},
+    "OU Utility": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Ice Beam","Thunder","Thunder Wave","Roost"]},
     "OU Calm Mind": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Calm Mind","Stored Power","Ice Beam","Roost"]},
     "Ubers Support": {"ability":"Levitate","item":"Latiasite","nature":"Timid","ivs":{"at":0},"evs":{"hp":252,"df":76,"sd":4,"sp":176},"moves":["Defog","Toxic","Healing Wish","Draco Meteor"]},
     "UU Calm Mind": {"ability":"Levitate","item":"Dragonium Z","nature":"Timid","evs":{"sa":252,"sd":4,"sp":252},"moves":["Calm Mind","Draco Meteor","Psyshock","Roost"]},
@@ -2433,7 +2433,7 @@ var SETDEX_SM = {
     "CAP Showdown Usage": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":252,"sd":4,"sp":252},"moves":["Calm Mind","Psyshock","Ice Beam","Recover"]}
   },
   "Latias-Mega": {
-    "OU Utility": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Ice Beam","Hidden Power Ground","Thunder Wave","Roost"]},
+    "OU Utility": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Ice Beam","Thunder","Thunder Wave","Roost"]},
     "OU Calm Mind": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":248,"df":8,"sp":252},"moves":["Calm Mind","Stored Power","Ice Beam","Roost"]},
     "Ubers Support": {"ability":"Levitate","item":"Latiasite","nature":"Timid","ivs":{"at":0},"evs":{"hp":252,"df":76,"sd":4,"sp":176},"moves":["Defog","Toxic","Healing Wish","Draco Meteor"]},
     "Doubles OU Calm Mind Sweeper": {"ability":"Levitate","item":"Latiasite","nature":"Timid","evs":{"hp":252,"df":36,"sa":84,"sp":136},"moves":["Psyshock","Ice Beam","Calm Mind","Roost"]},

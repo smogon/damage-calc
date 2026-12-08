@@ -613,7 +613,7 @@ var SETDEX_CHAMPIONS = {
     "OU Choice Scarf": {"ability":"Moxie","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Wave Crash","Close Combat","Triple Axel","Flip Turn"]}
   },
   "Pawmot": {
-    "OU Offensive": {"ability":"Iron Fist","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Close Combat","Ice Punch","Mach Punch"]},
+    "OU Wallbreaker": {"ability":"Iron Fist","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Close Combat","Ice Punch","Mach Punch"]},
     "VGC 2026 Reg M-C Offensive Support": {"level":50,"ability":"Iron Fist","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Double Shock","Close Combat","Fake Out","Revival Blessing"]},
     "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Iron Fist","item":"Focus Sash","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Revival Blessing","Double Shock","Close Combat","Ice Punch"]}
   },
