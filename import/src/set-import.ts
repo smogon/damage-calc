@@ -486,7 +486,19 @@ async function importGen(
         const pset = dexToPset(gen, formatID, specie, set);
         if (format && !validatePSet(format, pset, 'dex')) continue;
         const calcSet = psetToCalcSet(specieName, gen.num, pset, champions);
-        let setName = `${formatName.slice(formatName.indexOf(']') + 2)} ${name}`;
+        const formatParts = formatName.split('] ');
+        let tierName = formatName.slice(formatName.indexOf(']') + 2);
+        if (!champions) {
+          // .replace preserves extra qualifiers in the mod name
+          // It is particularly useful for "[Gen 8 BDSP] OU"
+          // Without this step, it would just become "OU" instead of "BDSP OU"
+          formatParts[0] = formatParts[0].replace(`[Gen ${gen.num}`, '');
+          if (formatParts[0].length > 0) {
+            tierName = formatParts[0] + ' ' + formatParts[1];
+            tierName = tierName.trim();
+          }
+        }
+        let setName = `${tierName} ${name}`;
         if (calcSet.isGmax &&
         !['Gigantamax', 'G-Max', 'Gmax', 'gmax'].some(j => setName.includes(j))) {
           setName += ' (G-Max)';
