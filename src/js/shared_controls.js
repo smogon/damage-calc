@@ -491,14 +491,13 @@ $(".move-selector").change(function () {
 			}
 		}
 		moveGroupObj.children(".move-hits").show();
-		var pokemon = $(this).closest(".poke-info");
 
 		var moveHits = 3;
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
-		} else if (pokemon.find('.ability').val() === 'Skill Link') {
+		} else if (pokeObj.find('.ability').val() === 'Skill Link') {
 			moveHits = 5;
-		} else if (pokemon.find(".item").val() === 'Loaded Dice') {
+		} else if (pokeObj.find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
 		}
 
@@ -559,7 +558,7 @@ $(".item").change(function () {
 	}
 
 	autosetQP(pokeObj);
-	pokeObj.find('.item').attr('data-prev', itemName);
+	$(this).attr('data-prev', itemName);
 });
 
 function smogonAnalysis(pokemonName) {
