@@ -345,59 +345,38 @@ $("input[name='weather']").change(function () {
 	});
 });
 
-var lastManualWeather = "";
-var lastAutoWeather = ["", ""];
+var weatherAbilities = {
+	"Drought": "sun",
+	"Drizzle": "rain",
+	"Sand Stream": "sand",
+	"Snow Warning": "hail",
+	"Desolate Land": "harsh-sunshine",
+	"Primordial Sea": "heavy-rain",
+	"Delta Stream": "strong-winds",
+};
+var weatherAbilitiesSVChampions = {
+	"Drought": "sun",
+	"Orichalcum Pulse": "sun",
+	"Drizzle": "rain",
+	"Sand Stream": "sand",
+	"Snow Warning": "snow",
+	"Desolate Land": "harsh-sunshine",
+	"Primordial Sea": "heavy-rain",
+	"Delta Stream": "strong-winds",
+};
+var lastAutoWeather = ["clear", "clear"];
 function autosetWeather(ability, i) {
-
 	if ($('.locked-weather').length) {
 		return;
 	}
-
+	var weatherAbilityList = (gen === 0 || gen >= 9) ? weatherAbilitiesSVChampions : weatherAbilities;
 	var currentWeather = $("input:radio[name='weather']:checked").val();
-	if (lastAutoWeather.indexOf(currentWeather) === -1) {
-		lastManualWeather = currentWeather;
-		lastAutoWeather[1 - i] = "";
-	}
-	switch (ability) {
-	case "Drought":
-	case "Orichalcum Pulse":
-		lastAutoWeather[i] = "Sun";
-		$("#sun").prop("checked", true);
-		break;
-	case "Drizzle":
-		lastAutoWeather[i] = "Rain";
-		$("#rain").prop("checked", true);
-		break;
-	case "Sand Stream":
-		lastAutoWeather[i] = "Sand";
-		$("#sand").prop("checked", true);
-		break;
-	case "Snow Warning":
-		if (gen === 0 || gen >= 9) {
-			lastAutoWeather[i] = "Snow";
-			$("#snow").prop("checked", true);
-		} else {
-			lastAutoWeather[i] = "Hail";
-			$("#hail").prop("checked", true);
-		}
-		break;
-	case "Desolate Land":
-		lastAutoWeather[i] = "Harsh Sunshine";
-		$("#harsh-sunshine").prop("checked", true);
-		break;
-	case "Primordial Sea":
-		lastAutoWeather[i] = "Heavy Rain";
-		$("#heavy-rain").prop("checked", true);
-		break;
-	case "Delta Stream":
-		lastAutoWeather[i] = "Strong Winds";
-		$("#strong-winds").prop("checked", true);
-		break;
-	default:
-		lastAutoWeather[i] = "";
-		var newWeather = lastAutoWeather[1 - i] !== "" ? lastAutoWeather[1 - i] : "";
-		$("input:radio[name='weather'][value='" + newWeather + "']").prop("checked", true);
-		break;
+	if (ability in weatherAbilityList) {
+		lastAutoWeather[i] = weatherAbilityList[ability];
+		$("#" + lastAutoWeather[i]).prop("checked", true);
+	} else {
+		lastAutoWeather[i] = "clear";
+		$("#" + lastAutoWeather[1 - i]).prop("checked", true);
 	}
 }
 
