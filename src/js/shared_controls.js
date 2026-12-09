@@ -425,7 +425,7 @@ function autosetTerrain(ability, i) {
 	}
 }
 
-$(".terrain-trigger, .boost-all").bind("keyup change", function () {
+$("input[name='terrain'], .boost-all").bind("keyup change", function () {
 	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
 });
 
