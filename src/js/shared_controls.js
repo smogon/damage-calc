@@ -347,6 +347,7 @@ $("input[name='weather']").change(function () {
 
 var weatherAbilities = {
 	"Drought": "sun",
+	"Orichalcum Pulse": "sun",
 	"Drizzle": "rain",
 	"Sand Stream": "sand",
 	"Snow Warning": "hail",
@@ -354,17 +355,10 @@ var weatherAbilities = {
 	"Primordial Sea": "heavy-rain",
 	"Delta Stream": "strong-winds",
 };
-var weatherAbilitiesSVChampions = {
-	"Drought": "sun",
-	"Orichalcum Pulse": "sun",
-	"Drizzle": "rain",
-	"Sand Stream": "sand",
-	"Snow Warning": "snow",
-	"Desolate Land": "harsh-sunshine",
-	"Primordial Sea": "heavy-rain",
-	"Delta Stream": "strong-winds",
-};
+var weatherAbilitiesSVChampions = structuredClone(weatherAbilities);
+weatherAbilitiesSVChampions["Snow Warning"] = "snow";
 var lastAutoWeather = ["clear", "clear"];
+
 function autosetWeather(ability, i) {
 	if ($('.locked-weather').length) {
 		return;
