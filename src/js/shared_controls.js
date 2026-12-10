@@ -1246,8 +1246,8 @@ function createField() {
 	var isTabletsOfRuin = $("#tablets").prop("checked");
 	var isSwordOfRuin = $("#sword").prop("checked");
 	var isVesselOfRuin = $("#vessel").prop("checked");
-	var isMagicRoom = $("#magicroom").prop("checked");
-	var isWonderRoom = $("#wonderroom").prop("checked");
+	var isMagicRoom = $("#magicRoom").prop("checked");
+	var isWonderRoom = $("#wonderRoom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
 	var weather = $("input:radio[name='weather']:checked").val();
@@ -1557,8 +1557,8 @@ $(".notation").change(function () {
 function clearField() {
 	$("#singles-format").prop("checked", true);
 	$("#clear").prop("checked", true);
-	$("#magicroom").prop("checked", false);
-	$("#wonderroom").prop("checked", false);
+	$("#magicRoom").prop("checked", false);
+	$("#wonderRoom").prop("checked", false);
 	$("#gravity").prop("checked", false);
 	$("#srL").prop("checked", false);
 	$("#srR").prop("checked", false);
