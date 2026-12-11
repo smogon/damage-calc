@@ -151,7 +151,7 @@ export function calculateSMSSSV(
     return result;
   }
 
-  const defenderAbilityIgnored = defender.hasAbility(
+  const hasBreakableAbility = (pokemon: Pokemon) => pokemon.hasAbility(
     'Armor Tail', 'Aroma Veil', 'Aura Break', 'Battle Armor',
     'Big Pecks', 'Bulletproof', 'Clear Body', 'Contrary',
     'Damp', 'Dazzling', 'Disguise', 'Dry Skin',
@@ -174,6 +174,7 @@ export function calculateSMSSSV(
     'Water Veil', 'Well-Baked Body', 'White Smoke', 'Wind Rider',
     'Wonder Guard', 'Wonder Skin'
   );
+  const defenderAbilityIgnored = hasBreakableAbility(defender);
 
   const attackerIgnoresAbility = attacker.hasAbility('Mold Breaker', 'Teravolt', 'Turboblaze');
   const moveIgnoresAbility = move.named(
@@ -195,6 +196,12 @@ export function calculateSMSSSV(
     } else {
       defender.ability = '' as AbilityName;
     }
+  }
+
+  // Before Gen 8, the user's own breakable ability is ignored as well
+  if (gen.num <= 7 && (attackerIgnoresAbility || moveIgnoresAbility) &&
+    hasBreakableAbility(attacker)) {
+    attacker.ability = '' as AbilityName;
   }
 
   const ignoresNeutralizingGas = [

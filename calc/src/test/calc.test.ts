@@ -797,6 +797,48 @@ describe('calc', () => {
         );
       });
     });
+    inGen(7, ({gen, calculate, Pokemon, Move}) => {
+      test(`Ability-ignoring moves also suppress the attacker's breakable ability (gen ${gen})`, () => {
+        const defender = Pokemon('Quagsire', {ability: 'Water Absorb', boosts: {spd: 4}});
+        const baseline = calculate(
+          Pokemon('Clefable', {ability: 'Magic Guard', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        const unaware = calculate(
+          Pokemon('Clefable', {ability: 'Unaware', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        expect(unaware.range()).toEqual(baseline.range());
+        expect(unaware.desc()).not.toContain('Unaware');
+      });
+
+      test(`Ability-ignoring moves do not suppress unbreakable attacker abilities (gen ${gen})`, () => {
+        const attacker = (ability: string) => Pokemon('Necrozma-Dusk-Mane', {ability});
+        const defender = Pokemon('Blissey');
+        const move = Move('Sunsteel Strike');
+        const hugePower = calculate(attacker('Huge Power'), defender, move).range();
+        const neutral = calculate(attacker('Magic Guard'), defender, move).range();
+        expect(hugePower[0]).toBeGreaterThan(neutral[0]);
+      });
+    });
+    inGens([8, 9], ({gen, calculate, Pokemon, Move}) => {
+      test(`Ability-ignoring moves do not suppress the attacker's own ability (gen ${gen})`, () => {
+        const defender = Pokemon('Quagsire', {ability: 'Water Absorb', boosts: {spd: 4}});
+        const baseline = calculate(
+          Pokemon('Clefable', {ability: 'Magic Guard', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        const unaware = calculate(
+          Pokemon('Clefable', {ability: 'Unaware', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        expect(unaware.range()[0]).toBeGreaterThan(baseline.range()[1]);
+      });
+    });
     inGens([8, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test('Steely Spirit should boost Steel-type moves as a field effect.', () => {
         const pokemon = Pokemon('Perrserker', {
