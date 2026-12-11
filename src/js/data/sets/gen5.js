@@ -3201,7 +3201,7 @@ var SETDEX_BW = {
     "Ubers Prankster": {"ability":"Prankster","item":"Life Orb","nature":"Timid","ivs":{"at":30,"df":30},"evs":{"df":4,"sa":252,"sp":252},"moves":["Thunder Wave","Thunder","Hidden Power Ice","Taunt"]},
     "Ubers Nasty Plot": {"ability":"Prankster","item":"Life Orb","nature":"Timid","ivs":{"at":30,"df":30},"evs":{"df":4,"sa":252,"sp":252},"moves":["Nasty Plot","Thunder","Hidden Power Ice","Focus Blast"]},
     "Doubles OU Utility": {"ability":"Prankster","item":"Sitrus Berry","nature":"Calm","ivs":{"at":30,"df":30},"evs":{"hp":196,"sd":216,"sp":96},"moves":["Thunderbolt","Hidden Power Ice","Thunder Wave","Taunt"]},
-    "VGC 2013 Showdown Usage": {"level":50,"ability":"Prankster","item":"Sitrus Berry","nature":"Calm","ivs":{"at":30,"df":30},"evs":{"hp":252,"df":8,"sd":212,"sp":36},"moves":["Thunderbolt","Thunder Wave","Taunt","Hidden Power Ice"]}
+    "VGC 2013 Bulky Support": {"level":50,"ability":"Prankster","item":"Sitrus Berry","nature":"Calm","ivs":{"at":30,"df":30},"evs":{"hp":252,"df":16,"sd":188,"sp":52},"moves":["Thunderbolt","Thunder Wave","Hidden Power Ice","Taunt"]}
   },
   "Thundurus-Therian": {
     "OU SubsThundy": {"ability":"Volt Absorb","item":"Leftovers","nature":"Modest","ivs":{"at":30,"df":30},"evs":{"hp":104,"df":144,"sa":48,"sd":4,"sp":208},"moves":["Substitute","Thunder","Hidden Power Ice","Focus Blast"]},

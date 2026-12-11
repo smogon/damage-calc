@@ -502,8 +502,8 @@ var SETDEX_CHAMPIONS = {
   "Primarina": {
     "OU Calm Mind": {"ability":"Torrent","item":"Leftovers","nature":"Modest","sps":{"hp":11,"sa":32,"sp":23},"moves":["Calm Mind","Surf","Moonblast","Substitute"]},
     "OU Offensive Pivot": {"ability":"Torrent","item":"Sitrus Berry","nature":"Modest","sps":{"hp":11,"sa":32,"sp":23},"moves":["Surf","Moonblast","Flip Turn","Psychic Noise"]},
-    "BSS Reg M-C Calm Mind": {"level":50,"ability":"Torrent","item":"Sitrus Berry","nature":"Modest","sps":{"hp":32,"sa":32,"sp":2},"moves":["Calm Mind","Moonblast","Sparkling Aria","Encore"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Liquid Voice","item":"Leftovers","nature":"Modest","sps":{"hp":22,"df":24,"sa":4,"sp":16},"moves":["Protect","Hyper Voice","Moonblast","Calm Mind"]}
+    "VGC 2026 Reg M-C Offensive": {"level":50,"ability":"Liquid Voice","item":"Leftovers","nature":"Modest","sps":{"hp":32,"sa":32,"sd":2},"moves":["Calm Mind","Hyper Voice","Moonblast","Protect"]},
+    "BSS Reg M-C Calm Mind": {"level":50,"ability":"Torrent","item":"Sitrus Berry","nature":"Modest","sps":{"hp":32,"sa":32,"sp":2},"moves":["Calm Mind","Moonblast","Sparkling Aria","Encore"]}
   },
   "Lycanroc-Dusk": {
     "VGC 2026 Reg M-C Glass Cannon": {"level":50,"ability":"Tough Claws","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Accelerock","Rock Slide","Close Combat","Protect"]}
@@ -650,6 +650,7 @@ var SETDEX_CHAMPIONS = {
     "OU Focus Sash Lead": {"ability":"Toxic Debris","item":"Focus Sash","nature":"Timid","sps":{"sa":32,"sd":2,"sp":32},"moves":["Stealth Rock","Power Gem","Mortal Spin","Earth Power"]},
     "OU Red Card": {"ability":"Toxic Debris","item":"Red Card","nature":"Bold","sps":{"hp":32,"df":27,"sp":7},"moves":["Stealth Rock","Power Gem","Mortal Spin","Earth Power"]},
     "OU Special Sweeper": {"ability":"Toxic Debris","item":"Glimmoranite","nature":"Timid","sps":{"hp":1,"sa":32,"sd":1,"sp":32},"moves":["Power Gem","Sludge Bomb","Earth Power","Mortal Spin"]},
+    "VGC 2026 Reg M-C Life Orb": {"level":50,"ability":"Toxic Debris","item":"Life Orb","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Power Gem","Sludge Bomb","Earth Power","Spiky Shield"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Toxic Debris","item":"Glimmoranite","nature":"Modest","sps":{"hp":1,"df":1,"sa":32,"sp":32},"moves":["Power Gem","Sludge Bomb","Spiky Shield","Earth Power"]},
     "VGC 2026 Reg M-C Offensive": {"level":50,"ability":"Toxic Debris","item":"Focus Sash","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Power Gem","Sludge Bomb","Earth Power","Spiky Shield"]},
     "BSS Reg M-C Entry Hazards Lead": {"level":50,"ability":"Toxic Debris","item":"Focus Sash","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Stealth Rock","Power Gem","Mud Shot","Mortal Spin"]},
