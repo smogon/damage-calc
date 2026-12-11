@@ -3,7 +3,7 @@ import type {Field, Side} from './field';
 import type {Move} from './move';
 import type {Pokemon} from './pokemon';
 import {type Damage, damageRange, multiDamageRange} from './result';
-import {error} from './util';
+import {error, toID} from './util';
 // NOTE: This needs to come last to simplify bundling
 import {isGrounded} from './mechanics/util';
 
@@ -1004,6 +1004,10 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
   if (description.isSwordOfRuin) {
     output += 'Sword of Ruin ';
   }
+  if (description.attackerAbility !== 'Libero' && description.attackerAbility !== 'Protean') {
+    // including this is redundant with these abilities
+    output = appendIfSet(output, getOverriddenTypes(attacker));
+  }
   output += description.attackerName + ' ';
   if (description.isHelpingHand) {
     output += 'Helping Hand ';
@@ -1075,6 +1079,7 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
   if (description.defenderTera) {
     output += `Tera ${description.defenderTera} `;
   }
+  output = appendIfSet(output, getOverriddenTypes(defender));
   output += description.defenderName;
   if (description.weather && description.terrain) {
     output += ' in ' + description.weather + ' and ' + description.terrain + ' Terrain';
@@ -1137,6 +1142,19 @@ function serializeText(arr: string[]) {
     }
     return text + 'and ' + arr[arr.length - 1];
   }
+}
+
+/**
+ * @returns types as "type1/type2" if the Pokemon's species types were manually overridden.
+ */
+function getOverriddenTypes(pokemon: Pokemon) {
+  const expect = pokemon.gen.species.get(pokemon.species.id)?.types?.filter(Boolean);
+  if (!expect) return undefined;
+  const actual = pokemon.species.types.filter(Boolean);
+  if (expect.length !== actual.length || actual.some((t, i) => t !== expect[i])) {
+    return `${actual.join('/')}-type`;
+  }
+  return undefined;
 }
 
 function appendIfSet(str: string, toAppend?: string) {
