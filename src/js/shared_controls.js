@@ -1775,16 +1775,16 @@ function getTerrainEffects() {
 		}
 		break;
 	default:
-		if (terrainValue !== "Misty") {
+		if (terrainValue === "Misty") {
+			$("#p1").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else {
 			$("#p1").find(".status").children().prop("disabled", false);
 			$("#p2").find(".status").children().prop("disabled", false);
 		}
 		if (terrainValue === "Electric") {
 			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
 			$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
-		} else if (terrainValue === "Misty") {
-			$("#p1").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p1")));
-			$("#p2").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p2")));
 		}
 		break;
 	}
