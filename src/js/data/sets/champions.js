@@ -271,11 +271,13 @@ var SETDEX_CHAMPIONS = {
   },
   "Metagross": {
     "OU All-out Attacker": {"ability":"Clear Body","item":"Metagrossite","nature":"Jolly","sps":{"at":32,"sd":2,"sp":32},"moves":["Psychic Fangs","Meteor Mash","Earthquake","Thunder Punch"]},
+    "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Clear Body","item":"Metagrossite","nature":"Jolly","sps":{"at":21,"df":17,"sp":28},"moves":["Steel Roller","Psychic Fangs","Stomping Tantrum","Protect"]},
     "VGC 2026 Reg M-C Fast Sweeper": {"level":50,"ability":"Clear Body","item":"Metagrossite","nature":"Jolly","sps":{"at":27,"df":14,"sp":25},"moves":["Iron Head","Psychic Fangs","Body Press","Protect"]},
     "BSS Reg M-C Offensive": {"level":50,"ability":"Clear Body","item":"Metagrossite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Psychic Fangs","Bullet Punch","Earthquake","Ice Punch"]}
   },
   "Metagross-Mega": {
     "OU All-out Attacker": {"ability":"Tough Claws","item":"Metagrossite","nature":"Jolly","sps":{"at":32,"sd":2,"sp":32},"moves":["Psychic Fangs","Meteor Mash","Earthquake","Thunder Punch"]},
+    "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Tough Claws","item":"Metagrossite","nature":"Jolly","sps":{"at":21,"df":17,"sp":28},"moves":["Steel Roller","Psychic Fangs","Stomping Tantrum","Protect"]},
     "VGC 2026 Reg M-C Fast Sweeper": {"level":50,"ability":"Tough Claws","item":"Metagrossite","nature":"Jolly","sps":{"at":27,"df":14,"sp":25},"moves":["Iron Head","Psychic Fangs","Body Press","Protect"]},
     "BSS Reg M-C Offensive": {"level":50,"ability":"Tough Claws","item":"Metagrossite","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Psychic Fangs","Bullet Punch","Earthquake","Ice Punch"]}
   },
@@ -672,6 +674,7 @@ var SETDEX_CHAMPIONS = {
   "Kingambit": {
     "OU Bulky Swords Dance": {"ability":"Supreme Overlord","item":"Leftovers","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Swords Dance","Sucker Punch","Kowtow Cleave","Iron Head"]},
     "OU Fast Swords Dance": {"ability":"Supreme Overlord","item":"Black Glasses","nature":"Adamant","sps":{"at":32,"df":2,"sp":32},"moves":["Swords Dance","Kowtow Cleave","Low Kick","Sucker Punch"]},
+    "VGC 2026 Reg M-C Physical Attacker": {"level":50,"ability":"Defiant","item":"Life Orb","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Kowtow Cleave","Sucker Punch","Iron Head","Protect"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Defiant","item":"Black Glasses","nature":"Adamant","sps":{"hp":32,"at":32,"df":2},"moves":["Kowtow Cleave","Sucker Punch","Iron Head","Protect"]},
     "BSS Reg M-C Swords Dance": {"level":50,"ability":"Supreme Overlord","item":"Black Glasses","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Sucker Punch","Kowtow Cleave","Swords Dance","Iron Head"]}
   },
