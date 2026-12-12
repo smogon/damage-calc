@@ -313,7 +313,7 @@ $(".ability").bind("keyup change", function () {
 
 function autosetQP(pokemon) {
 	var currentWeather = $("input:radio[name='weather']:checked").val();
-	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
+	var currentTerrain = $("input:radio[name='terrain']:checked").val();
 
 	var item = pokemon.find(".item").val();
 	var ability = pokemon.find(".ability").val();
@@ -359,18 +359,18 @@ var weatherAbilitiesSVChampions = structuredClone(weatherAbilities);
 weatherAbilitiesSVChampions["Snow Warning"] = "snow";
 var lastAutoWeather = ["clear", "clear"];
 
-function autosetWeather(ability, i) {
+function autosetWeather(ability, p) {
 	if ($('.locked-weather').length) {
 		return;
 	}
 	var weatherAbilityList = (gen === 0 || gen >= 9) ? weatherAbilitiesSVChampions : weatherAbilities;
 	var currentWeather = $("input:radio[name='weather']:checked").val();
 	if (ability in weatherAbilityList) {
-		lastAutoWeather[i] = weatherAbilityList[ability];
-		$("#" + lastAutoWeather[i]).prop("checked", true);
+		lastAutoWeather[p] = weatherAbilityList[ability];
+		$("#" + lastAutoWeather[p]).prop("checked", true);
 	} else {
-		lastAutoWeather[i] = "clear";
-		$("#" + lastAutoWeather[1 - i]).prop("checked", true);
+		lastAutoWeather[p] = "clear";
+		$("#" + lastAutoWeather[1 - p]).prop("checked", true);
 	}
 }
 
@@ -381,45 +381,27 @@ $("input[name='terrain']").change(function () {
 	});
 });
 
-var lastManualTerrain = "";
-var lastAutoTerrain = ["", ""];
-function autosetTerrain(ability, i) {
-	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
-	if (lastAutoTerrain.indexOf(currentTerrain) === -1) {
-		lastManualTerrain = currentTerrain;
-		lastAutoTerrain[1 - i] = "";
-	}
-	// terrain input uses checkbox instead of radio, need to uncheck all first
-	$("input:checkbox[name='terrain']:checked").prop("checked", false);
-	switch (ability) {
-	case "Electric Surge":
-	case "Hadron Engine":
-		lastAutoTerrain[i] = "Electric";
-		$("#electric").prop("checked", true);
-		break;
-	case "Grassy Surge":
-		lastAutoTerrain[i] = "Grassy";
-		$("#grassy").prop("checked", true);
-		break;
-	case "Misty Surge":
-		lastAutoTerrain[i] = "Misty";
-		$("#misty").prop("checked", true);
-		break;
-	case "Psychic Surge":
-		lastAutoTerrain[i] = "Psychic";
-		$("#psychic").prop("checked", true);
-		break;
-	default:
-		lastAutoTerrain[i] = "";
-		var newTerrain = lastAutoTerrain[1 - i] !== "" ? lastAutoTerrain[1 - i] : lastManualTerrain;
-		if ("No terrain" !== newTerrain) {
-			$("input:checkbox[name='terrain'][value='" + newTerrain + "']").prop("checked", true);
-		}
-		break;
+var terrainAbilities = {
+	"Electric Surge": "electric",
+	"Hadron Engine": "electric",
+	"Grassy Surge": "grassy",
+	"Misty Surge": "misty",
+	"Psychic Surge": "psychic",
+}
+var lastAutoTerrain = ["noTerrain", "noTerrain"];
+
+function autosetTerrain(ability, side) {
+	var currentTerrain = $("input:radio[name='terrain']:checked").val();
+	if (ability in terrainAbilities) {
+		lastAutoTerrain[p] = terrainAbilities[ability];
+		$("#" + lastAutoTerrain[p]).prop("checked", true);
+	} else {
+		lastAutoTerrain[p] = "noTerrain";
+		$("#" + lastAutoTerrain[1 - p]).prop("checked", true);
 	}
 }
 
-$("input[name='terrain'], .boost-all").bind("keyup change", function () {
+$(".boost-all").bind("keyup change", function () {
 	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
 });
 
@@ -1242,6 +1224,8 @@ function getMoveDetails(moveInfo, opts) {
 
 function createField() {
 	var gameType = $("input:radio[name='format']:checked").val();
+	var terrain = $("input:radio[name='terrain']:checked").val();
+	var weather = $("input:radio[name='weather']:checked").val();
 	var isBeadsOfRuin = $("#beads").prop("checked");
 	var isTabletsOfRuin = $("#tablets").prop("checked");
 	var isSwordOfRuin = $("#sword").prop("checked");
@@ -1250,7 +1234,6 @@ function createField() {
 	var isWonderRoom = $("#wonderRoom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
-	var weather = $("input:radio[name='weather']:checked").val();
 	var spikes;
 	if (gen === 2) {
 		spikes = [$("#gscSpikesL").prop("checked") ? 1 : 0, $("#gscSpikesR").prop("checked") ? 1 : 0];
@@ -1262,7 +1245,6 @@ function createField() {
 	var wildfire = [$("#wildfireL").prop("checked"), $("#wildfireR").prop("checked")];
 	var cannonade = [$("#cannonadeL").prop("checked"), $("#cannonadeR").prop("checked")];
 	var volcalith = [$("#volcalithL").prop("checked"), $("#volcalithR").prop("checked")];
-	var terrain = ($("input:checkbox[name='terrain']:checked").val()) ? $("input:checkbox[name='terrain']:checked").val() : "";
 	var isReflect = [$("#reflectL").prop("checked"), $("#reflectR").prop("checked")];
 	var isLightScreen = [$("#lightScreenL").prop("checked"), $("#lightScreenR").prop("checked")];
 	var isProtected = [$("#protectL").prop("checked"), $("#protectR").prop("checked")];
@@ -1556,6 +1538,7 @@ $(".notation").change(function () {
 
 function clearField() {
 	$("#singles-format").prop("checked", true);
+	$("#noTerrain").prop("checked", true);
 	$("#clear").prop("checked", true);
 	$("#magicRoom").prop("checked", false);
 	$("#wonderRoom").prop("checked", false);
@@ -1613,7 +1596,6 @@ function clearField() {
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
 	$(".boost-all").prop("checked", false);
-	$("input:checkbox[name='terrain']").prop("checked", false);
 }
 
 function getSetOptions(sets) {
@@ -1758,7 +1740,7 @@ function isPokeInfoGrounded(pokeInfo) {
 }
 
 function getTerrainEffects() {
-	var terrainValue = $("input:checkbox[name='terrain']:checked").val();
+	var terrainValue = $("input:radio[name='terrain']:checked").val();
 	var className = $(this).prop("className");
 	className = className.substring(0, className.indexOf(" "));
 	switch (className) {
