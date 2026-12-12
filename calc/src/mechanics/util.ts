@@ -180,22 +180,28 @@ export function checkTeraformZero(pokemon: Pokemon, field: Field) {
 
 export function checkForecast(pokemon: Pokemon, weather?: Weather) {
   if (pokemon.hasAbility('Forecast') && pokemon.named('Castform')) {
+    let id: ID;
     switch (weather) {
     case 'Sun':
     case 'Harsh Sunshine':
-      pokemon.types = ['Fire'];
+      id = toID('Castform-Sunny');
       break;
     case 'Rain':
     case 'Heavy Rain':
-      pokemon.types = ['Water'];
+      id = toID('Castform-Rainy');
       break;
     case 'Hail':
     case 'Snow':
-      pokemon.types = ['Ice'];
+      id = toID('Castform-Snowy');
       break;
     default:
-      pokemon.types = ['Normal'];
+      id = toID('Castform');
     }
+    const species = pokemon.gen.species.get(id);
+    if (!species || species.id === pokemon.species.id) return; // no forme change
+    pokemon.species = species;
+    pokemon.types = species.types;
+    pokemon.name = species.name;
   }
 }
 

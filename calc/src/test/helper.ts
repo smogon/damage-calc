@@ -133,7 +133,7 @@ export function tests(...args: any[]) {
 declare global {
   namespace jest {
     interface Matchers<R, T> {
-      toMatch(gen: I.GenerationNum, notation?: '%' | 'px' | ResultDiff, diff?: ResultDiff): R;
+      toMatchResult(gen: I.GenerationNum, notation?: '%' | 'px' | ResultDiff, diff?: ResultDiff): R;
     }
   }
 }
@@ -146,7 +146,7 @@ interface ResultBreakdown {
 }
 
 expect.extend({
-  toMatch(
+  toMatchResult(
     received: Result,
     gen: I.GenerationNum,
     notation?: '%' | 'px' | ResultDiff,
