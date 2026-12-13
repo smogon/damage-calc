@@ -387,7 +387,7 @@ var terrainAbilities = {
 	"Grassy Surge": "grassy",
 	"Misty Surge": "misty",
 	"Psychic Surge": "psychic",
-}
+};
 var lastAutoTerrain = ["noTerrain", "noTerrain"];
 
 function autosetTerrain(ability, p) {
@@ -1682,8 +1682,8 @@ function getSelectOptions(arr, sort, defaultOption) {
 
 var stickyWeather = (function () {
 	var currentWeather = "";
-	$(".weather").click(function () {				// .click acts faster than .change
-		if ($(this).val() === currentWeather) { 	// so we can use it to compare the previous state to what it has now become
+	$(".weather").click(function () {				// .click() acts faster than .change()
+		if ($(this).val() === currentWeather) { 	// which allows us to compare weather states before updateWeather is called
 			$(this).toggleClass("locked-weather");
 		} else {
 			$('.locked-weather').removeClass('locked-weather');
@@ -1695,7 +1695,6 @@ var stickyWeather = (function () {
 			currentWeather = $("input:radio[name='weather']:checked").val();
 		},
 		clearStickyWeather: function () {
-			lastClicked = null;
 			$('.locked-weather').removeClass('locked-weather');
 		},
 	};
@@ -1716,7 +1715,6 @@ var stickyTerrain = (function () {
 			currentTerrain = $("input:radio[name='terrain']:checked").val();
 		},
 		clearStickyTerrain: function () {
-			lastClicked = null;
 			$('.locked-terrain').removeClass('locked-terrain');
 		},
 	};
