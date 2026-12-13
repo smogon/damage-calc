@@ -343,6 +343,7 @@ $("input[name='weather']").change(function () {
 	allPokemon.each(function () {
 		autosetQP($(this));
 	});
+	stickyWeather.updateWeather();
 });
 
 var weatherAbilities = {
@@ -360,17 +361,15 @@ weatherAbilitiesSVChampions["Snow Warning"] = "snow";
 var lastAutoWeather = ["clear", "clear"];
 
 function autosetWeather(ability, p) {
-	if ($('.locked-weather').length) {
-		return;
-	}
 	var weatherAbilityList = (gen === 0 || gen >= 9) ? weatherAbilitiesSVChampions : weatherAbilities;
-	var currentWeather = $("input:radio[name='weather']:checked").val();
 	if (ability in weatherAbilityList) {
 		lastAutoWeather[p] = weatherAbilityList[ability];
-		$("#" + lastAutoWeather[p]).prop("checked", true);
 	} else {
 		lastAutoWeather[p] = "clear";
-		$("#" + lastAutoWeather[1 - p]).prop("checked", true);
+	}
+	if (!$('.locked-weather').length) {
+		$("#" + (lastAutoWeather[p] === "clear" ? lastAutoWeather[1 - p] : lastAutoWeather[p])).prop("checked", true);
+		stickyWeather.updateWeather();
 	}
 }
 
@@ -379,6 +378,7 @@ $("input[name='terrain']").change(function () {
 	allPokemon.each(function () {
 		autosetQP($(this));
 	});
+	stickyTerrain.updateTerrain();
 });
 
 var terrainAbilities = {
@@ -390,14 +390,15 @@ var terrainAbilities = {
 }
 var lastAutoTerrain = ["noTerrain", "noTerrain"];
 
-function autosetTerrain(ability, side) {
-	var currentTerrain = $("input:radio[name='terrain']:checked").val();
+function autosetTerrain(ability, p) {
 	if (ability in terrainAbilities) {
 		lastAutoTerrain[p] = terrainAbilities[ability];
-		$("#" + lastAutoTerrain[p]).prop("checked", true);
 	} else {
 		lastAutoTerrain[p] = "noTerrain";
-		$("#" + lastAutoTerrain[1 - p]).prop("checked", true);
+	}
+	if (!$('.locked-terrain').length) {
+		$("#" + (lastAutoTerrain[p] === "noTerrain" ? lastAutoTerrain[1 - p] : lastAutoTerrain[p])).prop("checked", true);
+		stickyTerrain.updateTerrain();
 	}
 }
 
@@ -1680,21 +1681,44 @@ function getSelectOptions(arr, sort, defaultOption) {
 }
 
 var stickyWeather = (function () {
-	var lastClicked = '';
-	$(".weather").click(function () {
-		if (this.id === lastClicked) {
+	var currentWeather = "";
+	$(".weather").click(function () {				// .click acts faster than .change
+		if ($(this).val() === currentWeather) { 	// so we can use it to compare the previous state to what it has now become
 			$(this).toggleClass("locked-weather");
 		} else {
 			$('.locked-weather').removeClass('locked-weather');
 		}
-		lastClicked = this.id;
 	});
 
 	return {
+		updateWeather: function () {
+			currentWeather = $("input:radio[name='weather']:checked").val();
+		},
 		clearStickyWeather: function () {
 			lastClicked = null;
 			$('.locked-weather').removeClass('locked-weather');
+		},
+	};
+})();
+
+var stickyTerrain = (function () {
+	var currentTerrain = "";
+	$("input[name='terrain']").click(function () {
+		if ($(this).val() === currentTerrain) {
+			$(this).toggleClass("locked-terrain");
+		} else {
+			$('.locked-terrain').removeClass('locked-terrain');
 		}
+	});
+
+	return {
+		updateTerrain: function () {
+			currentTerrain = $("input:radio[name='terrain']:checked").val();
+		},
+		clearStickyTerrain: function () {
+			lastClicked = null;
+			$('.locked-terrain').removeClass('locked-terrain');
+		},
 	};
 })();
 

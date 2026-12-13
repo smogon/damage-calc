@@ -499,6 +499,11 @@ th {
     background: #ffff99;
 }
 
+.locked-terrain:checked + .btn,
+.locked-terrain:checked + .btn:hover {
+    background: #ffff99;
+}
+
 .genSelection, .notationSelection, .modeSelection {
     display: inline-block;
     position: relative;
