@@ -188,7 +188,7 @@ select:focus, .select2-container .select2-choice:focus {
 
 input.select2-input {
     color: var(--text);
-    /* 
+    /*
     * I have to use this URL because this CSS file is in the dist/css folder,
     * whereas the Select2 CSS file is right next to the select2.png file
     */
@@ -196,11 +196,10 @@ input.select2-input {
 }
 
 .locked-move:checked + .btn,
-.locked-move:checked + .btn:hover {
-    background: #00867b;
-}
-
+.locked-move:checked + .btn:hover,
 .locked-weather:checked + .btn,
-.locked-weather:checked + .btn:hover {
+.locked-weather:checked + .btn:hover,
+.locked-terrain:checked + .btn,
+.locked-terrain:checked + .btn:hover {
     background: #00867b;
 }

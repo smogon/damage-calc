@@ -489,16 +489,11 @@ th {
 .right {
     float: right;
 }
+
 .locked-move:checked + .btn,
-.locked-move:checked + .btn:hover {
-    background: #ffff99;
-}
-
+.locked-move:checked + .btn:hover,
 .locked-weather:checked + .btn,
-.locked-weather:checked + .btn:hover {
-    background: #ffff99;
-}
-
+.locked-weather:checked + .btn:hover,
 .locked-terrain:checked + .btn,
 .locked-terrain:checked + .btn:hover {
     background: #ffff99;
