@@ -612,6 +612,10 @@ select.toxic-counter {
 .field-info .btn {
     font-size: 0.8em;
 }
+.global-field-effects {
+	width: 23.1em;
+	margin: 0.7em auto;
+}
 table.field {
     width: 100%;
 }

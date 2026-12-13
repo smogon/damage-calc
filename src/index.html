@@ -721,14 +721,14 @@
         <div aria-label="Field information" role="region">
             <fieldset class="field-info">
                 <legend align="center">Field</legend>
-                <div aria-labelledby="selectBattleFormatInstruction" class="gen-specific g3 g4 g5 g6 g7 g8 g9" role="radiogroup" style="width: 10.6em; margin: 0 auto;" title="Select the battle format.">
+                <div aria-labelledby="selectBattleFormatInstruction" class="gen-specific g3 g4 g5 g6 g7 g8 g9" role="radiogroup" style="width: 8.9em; margin: auto auto 0.4em;" title="Select the battle format.">
                     <span class="visually-hidden" id="selectBattleFormatInstruction">Select the battle format.</span>
                     <input class="visually-hidden calc-trigger" type="radio" name="format" value="Singles" id="singles-format" />
                     <label class="btn btn-left" for="singles-format">Singles</label>
                     <input class="visually-hidden calc-trigger" type="radio" name="format" value="Doubles" id="doubles-format" />
                     <label class="btn btn-right" for="doubles-format">Doubles</label>
                 </div>
-                <div aria-labelledby="selectDefaultLevelInstruction" role="radiogroup" style="margin: 0.4em auto 0.7em;" title="Select the default level.">
+                <div aria-labelledby="selectDefaultLevelInstruction" role="radiogroup" style="width: 18.3em; margin: auto auto 0.4em;" title="Select the default level.">
                     <span class="visually-hidden" id="selectDefaultLevelInstruction">Select the default level.</span>
                     <input class="visually-hidden calc-trigger" type="radio" name="defaultLevel" value="100" id="default-level-100" />
                     <label class="btn btn-wide btn-left" for="default-level-100">Level 100</label>
@@ -738,7 +738,7 @@
                     <label class="btn btn-wide btn-right" for="default-level-5">Level 5</label>
                </div>
                 <hr class="gen-specific g6 g7 g8 g9" />
-                <div aria-labelledby="selectTerrainInstruction" class="gen-specific g6 g7 g8 g9" style="margin: 0.7em auto;" role="radiogroup" title="Select the current terrain.">
+                <div aria-labelledby="selectTerrainInstruction" class="global-field-effects gen-specific g6 g7 g8 g9" role="radiogroup" title="Select the current terrain.">
                     <span class="visually-hidden" id="selectTerrainInstruction">Select the current terrain.</span>
                     <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="" id="noTerrain" />
                     <label class="btn btn-left" style="width: 5.55em;" for="noTerrain">No Terrain</label>
@@ -757,9 +757,9 @@
                         <label class="btn btn-right" for="psychic">Psychic</label>
                     </span>
                 </div>
-                <div aria-labelledby="selectWeatherInstruction" role="radiogroup" title="Select the current weather condition.">
+                <div aria-labelledby="selectWeatherInstruction" class="global-field-effects"role="radiogroup" title="Select the current weather condition.">
                     <span class="visually-hidden" id="selectWeatherInstruction">Select the current weather condition.</span>
-                    <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" style="margin: 0 auto;">
+                    <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" style="margin-bottom: 0;">
                         <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="" id="clear" checked="checked" />
                         <label class="btn btn-left" style="width: 5.55em;" for="clear">No Weather</label>
                         <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sun" id="sun" />
@@ -783,7 +783,7 @@
                             <label class="btn btn-right" for="snow">Snow</label>
                         </span>
                     </div>
-                    <div class="gen-specific g6 g7 g8 g9">
+                    <div class="gen-specific g6 g7 g8 g9" style="margin-top: 0;">
                         <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Harsh Sunshine" id="harsh-sunshine" />
                         <label class="btn btn-xxwide btn-left" for="harsh-sunshine">Harsh Sunshine</label>
                         <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" />
@@ -792,7 +792,7 @@
                         <label class="btn btn-xxwide btn-right" for="strong-winds">Strong Winds</label>
                     </div>
                 </div>
-                <div aria-labelledby="selectRuinInstruction" class="gen-specific g9 format-specific doubles" role="group" style="margin: 0.7em auto;" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
+                <div aria-labelledby="selectRuinInstruction" class="global-field-effects gen-specific g9 format-specific doubles" role="group" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
                     <span class="visually-hidden" id="selectRuinInstruction">Select the active Ruin abilities from other Poke&eacute;mon on the field.</span>
                     <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Beads" id="beads" />
                     <label class="btn btn-left" for="beads">Beads</label>
@@ -803,7 +803,7 @@
                     <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Vessel" id="vessel" />
                     <label class="btn btn-xwide btn-right" for="vessel">Vessel of Ruin</label>
                 </div>
-                <div class="gen-specific g4 g5 g6 g7 g8 g9" style="margin: 0.7em auto;">
+                <div class="global-field-effects gen-specific g4 g5 g6 g7 g8 g9">
                     <span aria-labelledby="roomInstruction" class="gen-specific g5 g6 g7 g8 g9" style="margin-right: 1.6em;" title="Is Magic Room or Wonder Room in effect?">
                         <span class="visually-hidden" id="selectRoomInstruction">Is Magic Room or Wonder Room in effect?</span>
                         <input class="visually-hidden calc-trigger" type="checkbox" id="magicRoom" />

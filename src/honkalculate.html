@@ -669,30 +669,68 @@
             </legend>
             <div id="collapseTwo" class="panel-collapse collapse">
                 <div class="panel-body">
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9" style="width: 10.6em; margin: 0 auto 5px;" title="Select the battle format.">
+                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9" style="width: 8.9em; margin: auto auto 0.7em;" title="Select the battle format.">
                         <input class="visually-hidden" type="radio" name="format" value="Singles" id="singles-format" />
                         <label class="btn btn-left" for="singles-format">Singles</label>
                         <input class="visually-hidden" type="radio" name="format" value="Doubles" id="doubles-format" />
                         <label class="btn btn-right" for="doubles-format">Doubles</label>
                     </div>
-                <div aria-labelledby="selectTerrainInstruction" class="gen-specific g6 g7 g8 g9" role="group" title="Select the current terrain.">
-                    <span class="visually-hidden" id="selectTerrainInstruction">Select the current terrain.</span>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Electric" id="electric" />
-                    <label class="btn btn-left" for="electric">Electric</label>
-                    <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Grassy" id="grassy" />
-                    <label class="btn btn-mid" for="grassy">Grassy</label>
-                    <span class="gen-specific g6">
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="g6Misty" />
-                        <label class="btn btn-xxxwide btn-right" for="g6Misty">Misty Terrain</label>
-                    </span>
-                    <span class="gen-specific g0 g7 g8 g9">
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" />
-                        <label class="btn btn-mid" for="misty">Misty</label>
-                        <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" />
-                        <label class="btn btn-xxxwide btn-right" for="psychic">Psychic Terrain</label>
-                    </span>
-                </div>
-                    <div aria-labelledby="selectRuinInstruction" class="gen-specific g9 format-specific doubles" role="group" style="margin: 5px auto auto;" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
+                    <hr class="gen-specific g6 g7 g8 g9" />
+                    <div aria-labelledby="selectTerrainInstruction" class="global-field-effects gen-specific g6 g7 g8 g9" role="radiogroup" title="Select the current terrain.">
+                        <span class="visually-hidden" id="selectTerrainInstruction">Select the current terrain.</span>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="" id="noTerrain" />
+                        <label class="btn btn-left" style="width: 5.55em;" for="noTerrain">No Terrain</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="Electric" id="electric" />
+                        <label class="btn btn-mid" for="electric">Electric</label>
+                        <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="Grassy" id="grassy" />
+                        <label class="btn btn-mid" for="grassy">Grassy</label>
+                        <span class="gen-specific g6 hide">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="Misty" id="g6Misty" />
+                            <label class="btn btn-right" for="g6Misty">Misty</label>
+                        </span>
+                        <span class="gen-specific g0 g7 g8 g9">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="Misty" id="misty" />
+                            <label class="btn btn-mid" for="misty">Misty</label>
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="radio" name="terrain" value="Psychic" id="psychic" />
+                            <label class="btn btn-right" for="psychic">Psychic</label>
+                        </span>
+                    </div>
+                    <div aria-labelledby="selectWeatherInstruction" class="global-field-effects" role="radiogroup" title="Select the current weather condition.">
+                        <span class="visually-hidden" id="selectWeatherInstruction">Select the current weather condition.</span>
+                        <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" style="margin-bottom: 0;">
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="" id="clear" checked="checked" />
+                            <label class="btn btn-left" style="width: 5.55em;" for="clear">No Weather</label>
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sun" id="sun" />
+                            <label class="btn btn-mid" for="sun">Sun</label>
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Rain" id="rain" />
+                            <label class="btn btn-mid" for="rain">Rain</label>
+                            <span class="gen-specific g2 hide">
+                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sand" id="g2Sand" />
+                                <label class="btn btn-right" for="g2Sand">Sand</label>
+                            </span>
+                            <span class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sand" id="sand" />
+                                <label class="btn btn-mid" for="sand">Sand</label>
+                            </span>
+                            <span class="gen-specific g3 g4 g5 g6 g7 g8">
+                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Hail" id="hail" />
+                                <label class="btn btn-right" for="hail">Hail</label>
+                            </span>
+                            <span class="gen-specific g9 hide">
+                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Snow" id="snow" />
+                                <label class="btn btn-right" for="snow">Snow</label>
+                            </span>
+                        </div>
+                        <div class="gen-specific g6 g7 g8 g9" style="margin-top: 0;">
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Harsh Sunshine" id="harsh-sunshine" />
+                            <label class="btn btn-xxwide btn-left" for="harsh-sunshine">Harsh Sunshine</label>
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" />
+                            <label class="btn btn-xxwide btn-mid" for="heavy-rain">Heavy Rain</label>
+                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Strong Winds" id="strong-winds" />
+                            <label class="btn btn-xxwide btn-right" for="strong-winds">Strong Winds</label>
+                        </div>
+                    </div>
+                    <div aria-labelledby="selectRuinInstruction" class="global-field-effects gen-specific g9 format-specific doubles" role="group" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
                         <span class="visually-hidden" id="selectRuinInstruction">Select the active Ruin abilities from other Poke&eacute;mon on the field.</span>
                         <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Beads" id="beads" />
                         <label class="btn btn-left" for="beads">Beads</label>
@@ -701,55 +739,21 @@
                         <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Sword" id="sword" />
                         <label class="btn btn-mid" for="sword">Sword</label>
                         <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Vessel" id="vessel" />
-                        <label class="btn btn-xxxwide btn-right" for="vessel">Vessel of Ruin</label>
+                        <label class="btn btn-xwide btn-right" for="vessel">Vessel of Ruin</label>
                     </div>
-                    <hr class="gen-specific g6 g7 g8 g9" />
-                    <div aria-labelledby="selectWeatherInstruction" role="radiogroup">
-                        <span class="visually-hidden" id="selectWeatherInstruction">Select the current weather condition.</span>
-                        <div class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" style="width: 22.2em; margin: 5px auto;" title="Select the current weather condition.">
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="" id="clear" checked="checked" />
-                            <label class="btn btn-small btn-left" for="clear">None</label>
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sun" id="sun" />
-                            <label class="btn btn-small btn-mid" for="sun">Sun</label>
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Rain" id="rain" />
-                            <label class="btn btn-small btn-mid" for="rain">Rain</label>
-                            <span class="gen-specific g2">
-                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sand" id="g2Sand" />
-                                <label class="btn btn-small btn-right" for="g2Sand">Sand</label>
-                            </span>
-                            <span class="gen-specific g3 g4 g5 g6 g7 g8 g9">
-                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Sand" id="sand" />
-                                <label class="btn btn-small btn-mid" for="sand">Sand</label>
-                            </span>
-                            <span class="gen-specific g3 g4 g5 g6 g7 g8">
-                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Hail" id="hail" />
-                                <label class="btn btn-small btn-right" for="hail">Hail</label>
-                            </span>
-                            <span class="gen-specific g9">
-                                <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Snow" id="snow" />
-                                <label class="btn btn-small btn-right" for="snow">Snow</label>
-                            </span>
-                        </div>
-                        <div class="gen-specific g6 g7 g8 g9" title="Select the current weather condition.">
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Harsh Sunshine" id="harsh-sunshine" />
-                            <label class="btn btn-xxxwide btn-left" for="harsh-sunshine">Harsh Sunshine</label>
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" />
-                            <label class="btn btn-xxxwide btn-mid" for="heavy-rain">Heavy Rain</label>
-                            <input class="weather visually-hidden calc-trigger" type="radio" name="weather" value="Strong Winds" id="strong-winds" />
-                            <label class="btn btn-xxxwide btn-right" for="strong-winds">Strong Winds</label>
-                        </div>
-                    </div>
-                    <div class="gen-specific g5 g6 g7 g8 g9" style="width: 22.2em; margin: 5px auto; display: inline-block;">
-                        <span hidden id="magicRoomInstruction">Is Magic Room in effect?</span>
-                        <span hidden id="wonderRoomInstruction">Is Wonder Room in effect?</span>
-                        <input aria-describedby="magicRoomInstruction" class="visually-hidden" type="checkbox" id="magicroom" />
-                        <label class="btn btn-xxxwide btn-left" for="magicroom">Magic Room</label>
-                        <input aria-describedby="wonderRoomInstruction" class="visually-hidden" type="checkbox" id="wonderroom" />
-                        <label class="btn btn-xxxwide btn-right" for="wonderroom">Wonder Room</label>
-                    </div>
-                    <div class="gen-specific g4 g5 g6 g7 g8 g9" style="width: 5.3em; margin: 5px auto;" title="Is gravity in effect?">
-                        <input class="visually-hidden" type="checkbox" id="gravity" />
-                        <label class="btn" for="gravity">Gravity</label>
+                    <div class="global-field-effects gen-specific g4 g5 g6 g7 g8 g9">
+                        <span aria-labelledby="roomInstruction" class="gen-specific g5 g6 g7 g8 g9" style="margin-right: 1.6em;" title="Is Magic Room or Wonder Room in effect?">
+                            <span class="visually-hidden" id="selectRoomInstruction">Is Magic Room or Wonder Room in effect?</span>
+                            <input class="visually-hidden calc-trigger" type="checkbox" id="magicRoom" />
+                            <label class="btn btn-xxwide btn-left" for="magicRoom">Magic Room</label>
+                            <input class="visually-hidden calc-trigger" type="checkbox" id="wonderRoom" />
+                            <label class="btn btn-xxwide btn-right" for="wonderRoom">Wonder Room</label>
+                        </span>
+                        <span aria-labelledby="gravityInstruction" title="Is Gravity in effect?">
+                            <span class="visually-hidden" id="gravityInstruction">Is gravity in effect?</span>
+                            <input class="visually-hidden calc-trigger" type="checkbox" id="gravity" />
+                            <label class="btn btn-wide" for="gravity">Gravity</label>
+                        </span>
                     </div>
                     <hr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9" />
                     <div class="btn-group gen-specific g4 g5 g6 g7 g8 g9">
