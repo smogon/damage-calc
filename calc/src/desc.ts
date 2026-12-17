@@ -401,15 +401,15 @@ export function getKOChance(
 
     for (let i = 5; i <= 9; i++) {
       if (
-        i * damage[0] -
-        totalEot(eot.damage, i, defender.maxHP(), toxicCounter)[0] >=
-        defender.curHP() - hazards.damage
+        predictTotal(
+          damage[0], eot.damage, i, defender.maxHP(), toxicCounter
+        ) >= defender.curHP() - hazards.damage
       ) {
         return KOChance(0, 1, i);
       } else if (
-        i * damage[damage.length - 1] -
-        totalEot(eot.damage, i, defender.maxHP(), toxicCounter)[0] >=
-        defender.curHP() - hazards.damage
+        predictTotal(
+          damage[damage.length - 1], eot.damage, i, defender.maxHP(), toxicCounter
+        ) >= defender.curHP() - hazards.damage
       ) {
         // possible but no concrete chance
         return KOChance(undefined, undefined, i);
@@ -428,15 +428,15 @@ export function getKOChance(
     if (chance > 0) return KOChance(0, chance, move.timesUsed, chance === 1);
 
     if (
-      damage[0] -
-      totalEot(eot.damage, move.timesUsed, defender.maxHP(), toxicCounter)[0] >=
-      defender.curHP() - hazards.damage
+      predictTotal(
+        damage[0], eot.damage, move.timesUsed, defender.maxHP(), toxicCounter, true
+      ) >= defender.curHP() - hazards.damage
     ) {
       return KOChance(0, 1, move.timesUsed, true);
     } else if (
-      damage[damage.length - 1] -
-      totalEot(eot.damage, move.timesUsed, defender.maxHP(), toxicCounter)[0] >=
-      defender.curHP() - hazards.damage
+      predictTotal(
+        damage[damage.length - 1], eot.damage, move.timesUsed, defender.maxHP(), toxicCounter, true
+      ) >= defender.curHP() - hazards.damage
     ) {
       // possible but no real idea
       return KOChance(undefined, undefined, move.timesUsed, true);
@@ -770,10 +770,21 @@ function computeKOChance(
   maxHP: number,
   toxicCounter: number
 ) {
-  const [eotTotal, toxicDamage] =
-    totalEot(eot, timesUsed, maxHP, toxicCounter, hits === 1 || timesUsed > 1);
+  let eotTotal = eot * timesUsed;
+  let toxicDamage = 0;
+  if (toxicCounter > 0) {
+    for (let i = 0; i < timesUsed; i++) {
+      toxicDamage = Math.floor((toxicCounter * maxHP) / 16);
+      eotTotal -= toxicDamage;
+      toxicCounter++
+    }
+  }
   const n = damage.length;
   if (hits === 1 || timesUsed > 1) {
+    // since recovery happens before toxic damage (and therefore always reduces toxic damage)
+    // ignore end-of-turn for the hit that KOs if the net healing is greater than zero
+    // so that the pokemon doesnt "revive" from being KO'd
+    if (eot - toxicDamage > 0) eotTotal += toxicDamage - eot;
     if (damage[n - 1] - eotTotal < curHP) return 0;
     for (let i = 0; i < n; i++) {
       if (damage[i] - eotTotal >= curHP) {
@@ -810,27 +821,30 @@ function computeKOChance(
   return sum / n;
 }
 
-function totalEot(
+function predictTotal(
+  damage: number,
   eot: number,
   turns: number,
   maxHP: number,
   toxicCounter: number,
-  checkFinal = true
+  singleHit = false,
 ) {
-  let total = eot * turns;
+  let eotTotal = eot * turns;
   let toxicDamage = 0;
   if (toxicCounter > 0) {
     for (let i = 0; i < turns; i++) {
       toxicDamage = Math.floor(((toxicCounter + i) * maxHP) / 16);
-      total -= toxicDamage;
+      eotTotal -= toxicDamage;
     }
   }
   // since recovery happens before toxic damage (and therefore always reduces toxic damage)
   // ignore end-of-turn for the final hit if greater than 0
   // on the last turn the pokemon has been ko'd by the attack
   // and should not be able to heal after fainting
-  if (checkFinal && eot - toxicDamage > 0) total += toxicDamage - eot;
-  return [total, toxicDamage];
+  if (eot - toxicDamage > 0) eotTotal += toxicDamage - eot;
+
+  if (singleHit) return damage - eotTotal;
+  return damage * turns - eotTotal;
 }
 
 function squashMultihit(gen: Generation, d: number[], hits: number, err = true) {
