@@ -313,7 +313,7 @@ $(".ability").bind("keyup change", function () {
 
 function autosetQP(pokemon) {
 	var currentWeather = $("input:radio[name='weather']:checked").val();
-	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
+	var currentTerrain = $("input:radio[name='terrain']:checked").val();
 
 	var item = pokemon.find(".item").val();
 	var ability = pokemon.find(".ability").val();
@@ -343,61 +343,33 @@ $("input[name='weather']").change(function () {
 	allPokemon.each(function () {
 		autosetQP($(this));
 	});
+	stickyWeather.updateWeather();
 });
 
-var lastManualWeather = "";
-var lastAutoWeather = ["", ""];
-function autosetWeather(ability, i) {
+var weatherAbilities = {
+	"Drought": "sun",
+	"Orichalcum Pulse": "sun",
+	"Drizzle": "rain",
+	"Sand Stream": "sand",
+	"Snow Warning": "hail",
+	"Desolate Land": "harsh-sunshine",
+	"Primordial Sea": "heavy-rain",
+	"Delta Stream": "strong-winds",
+};
+var weatherAbilitiesSVChampions = structuredClone(weatherAbilities);
+weatherAbilitiesSVChampions["Snow Warning"] = "snow";
+var lastAutoWeather = ["clear", "clear"];
 
-	if ($('.locked-weather').length) {
-		return;
+function autosetWeather(ability, p) {
+	var weatherAbilityList = (gen === 0 || gen >= 9) ? weatherAbilitiesSVChampions : weatherAbilities;
+	if (ability in weatherAbilityList) {
+		lastAutoWeather[p] = weatherAbilityList[ability];
+	} else {
+		lastAutoWeather[p] = "clear";
 	}
-
-	var currentWeather = $("input:radio[name='weather']:checked").val();
-	if (lastAutoWeather.indexOf(currentWeather) === -1) {
-		lastManualWeather = currentWeather;
-		lastAutoWeather[1 - i] = "";
-	}
-	switch (ability) {
-	case "Drought":
-	case "Orichalcum Pulse":
-		lastAutoWeather[i] = "Sun";
-		$("#sun").prop("checked", true);
-		break;
-	case "Drizzle":
-		lastAutoWeather[i] = "Rain";
-		$("#rain").prop("checked", true);
-		break;
-	case "Sand Stream":
-		lastAutoWeather[i] = "Sand";
-		$("#sand").prop("checked", true);
-		break;
-	case "Snow Warning":
-		if (gen === 0 || gen >= 9) {
-			lastAutoWeather[i] = "Snow";
-			$("#snow").prop("checked", true);
-		} else {
-			lastAutoWeather[i] = "Hail";
-			$("#hail").prop("checked", true);
-		}
-		break;
-	case "Desolate Land":
-		lastAutoWeather[i] = "Harsh Sunshine";
-		$("#harsh-sunshine").prop("checked", true);
-		break;
-	case "Primordial Sea":
-		lastAutoWeather[i] = "Heavy Rain";
-		$("#heavy-rain").prop("checked", true);
-		break;
-	case "Delta Stream":
-		lastAutoWeather[i] = "Strong Winds";
-		$("#strong-winds").prop("checked", true);
-		break;
-	default:
-		lastAutoWeather[i] = "";
-		var newWeather = lastAutoWeather[1 - i] !== "" ? lastAutoWeather[1 - i] : "";
-		$("input:radio[name='weather'][value='" + newWeather + "']").prop("checked", true);
-		break;
+	if (!$('.locked-weather').length) {
+		$("#" + (lastAutoWeather[p] === "clear" ? lastAutoWeather[1 - p] : lastAutoWeather[p])).prop("checked", true);
+		stickyWeather.updateWeather();
 	}
 }
 
@@ -406,47 +378,31 @@ $("input[name='terrain']").change(function () {
 	allPokemon.each(function () {
 		autosetQP($(this));
 	});
+	stickyTerrain.updateTerrain();
 });
 
-var lastManualTerrain = "";
-var lastAutoTerrain = ["", ""];
-function autosetTerrain(ability, i) {
-	var currentTerrain = $("input:checkbox[name='terrain']:checked").val() || "No terrain";
-	if (lastAutoTerrain.indexOf(currentTerrain) === -1) {
-		lastManualTerrain = currentTerrain;
-		lastAutoTerrain[1 - i] = "";
+var terrainAbilities = {
+	"Electric Surge": "electric",
+	"Hadron Engine": "electric",
+	"Grassy Surge": "grassy",
+	"Misty Surge": "misty",
+	"Psychic Surge": "psychic",
+};
+var lastAutoTerrain = ["noTerrain", "noTerrain"];
+
+function autosetTerrain(ability, p) {
+	if (ability in terrainAbilities) {
+		lastAutoTerrain[p] = terrainAbilities[ability];
+	} else {
+		lastAutoTerrain[p] = "noTerrain";
 	}
-	// terrain input uses checkbox instead of radio, need to uncheck all first
-	$("input:checkbox[name='terrain']:checked").prop("checked", false);
-	switch (ability) {
-	case "Electric Surge":
-	case "Hadron Engine":
-		lastAutoTerrain[i] = "Electric";
-		$("#electric").prop("checked", true);
-		break;
-	case "Grassy Surge":
-		lastAutoTerrain[i] = "Grassy";
-		$("#grassy").prop("checked", true);
-		break;
-	case "Misty Surge":
-		lastAutoTerrain[i] = "Misty";
-		$("#misty").prop("checked", true);
-		break;
-	case "Psychic Surge":
-		lastAutoTerrain[i] = "Psychic";
-		$("#psychic").prop("checked", true);
-		break;
-	default:
-		lastAutoTerrain[i] = "";
-		var newTerrain = lastAutoTerrain[1 - i] !== "" ? lastAutoTerrain[1 - i] : lastManualTerrain;
-		if ("No terrain" !== newTerrain) {
-			$("input:checkbox[name='terrain'][value='" + newTerrain + "']").prop("checked", true);
-		}
-		break;
+	if (!$('.locked-terrain').length) {
+		$("#" + (lastAutoTerrain[p] === "noTerrain" ? lastAutoTerrain[1 - p] : lastAutoTerrain[p])).prop("checked", true);
+		stickyTerrain.updateTerrain();
 	}
 }
 
-$(".terrain-trigger, .boost-all").bind("keyup change", function () {
+$(".boost-all").bind("keyup change", function () {
 	$("input:checkbox[name=" + $(this).attr("name") + "]").not(this).prop("checked", false);
 });
 
@@ -1269,15 +1225,16 @@ function getMoveDetails(moveInfo, opts) {
 
 function createField() {
 	var gameType = $("input:radio[name='format']:checked").val();
+	var terrain = $("input:radio[name='terrain']:checked").val();
+	var weather = $("input:radio[name='weather']:checked").val();
 	var isBeadsOfRuin = $("#beads").prop("checked");
 	var isTabletsOfRuin = $("#tablets").prop("checked");
 	var isSwordOfRuin = $("#sword").prop("checked");
 	var isVesselOfRuin = $("#vessel").prop("checked");
-	var isMagicRoom = $("#magicroom").prop("checked");
-	var isWonderRoom = $("#wonderroom").prop("checked");
+	var isMagicRoom = $("#magicRoom").prop("checked");
+	var isWonderRoom = $("#wonderRoom").prop("checked");
 	var isGravity = $("#gravity").prop("checked");
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
-	var weather = $("input:radio[name='weather']:checked").val();
 	var spikes;
 	if (gen === 2) {
 		spikes = [$("#gscSpikesL").prop("checked") ? 1 : 0, $("#gscSpikesR").prop("checked") ? 1 : 0];
@@ -1289,7 +1246,6 @@ function createField() {
 	var wildfire = [$("#wildfireL").prop("checked"), $("#wildfireR").prop("checked")];
 	var cannonade = [$("#cannonadeL").prop("checked"), $("#cannonadeR").prop("checked")];
 	var volcalith = [$("#volcalithL").prop("checked"), $("#volcalithR").prop("checked")];
-	var terrain = ($("input:checkbox[name='terrain']:checked").val()) ? $("input:checkbox[name='terrain']:checked").val() : "";
 	var isReflect = [$("#reflectL").prop("checked"), $("#reflectR").prop("checked")];
 	var isLightScreen = [$("#lightScreenL").prop("checked"), $("#lightScreenR").prop("checked")];
 	var isProtected = [$("#protectL").prop("checked"), $("#protectR").prop("checked")];
@@ -1583,9 +1539,10 @@ $(".notation").change(function () {
 
 function clearField() {
 	$("#singles-format").prop("checked", true);
+	$("#noTerrain").prop("checked", true);
 	$("#clear").prop("checked", true);
-	$("#magicroom").prop("checked", false);
-	$("#wonderroom").prop("checked", false);
+	$("#magicRoom").prop("checked", false);
+	$("#wonderRoom").prop("checked", false);
 	$("#gravity").prop("checked", false);
 	$("#srL").prop("checked", false);
 	$("#srR").prop("checked", false);
@@ -1640,7 +1597,6 @@ function clearField() {
 	$("#switchingL").prop("checked", false);
 	$("#switchingR").prop("checked", false);
 	$(".boost-all").prop("checked", false);
-	$("input:checkbox[name='terrain']").prop("checked", false);
 }
 
 function getSetOptions(sets) {
@@ -1725,21 +1681,42 @@ function getSelectOptions(arr, sort, defaultOption) {
 }
 
 var stickyWeather = (function () {
-	var lastClicked = '';
-	$(".weather").click(function () {
-		if (this.id === lastClicked) {
+	var currentWeather = "";
+	$(".weather").click(function () {				// .click() acts faster than .change()
+		if ($(this).val() === currentWeather) { 	// which allows us to compare weather states before updateWeather is called
 			$(this).toggleClass("locked-weather");
 		} else {
 			$('.locked-weather').removeClass('locked-weather');
 		}
-		lastClicked = this.id;
 	});
 
 	return {
+		updateWeather: function () {
+			currentWeather = $("input:radio[name='weather']:checked").val();
+		},
 		clearStickyWeather: function () {
-			lastClicked = null;
 			$('.locked-weather').removeClass('locked-weather');
+		},
+	};
+})();
+
+var stickyTerrain = (function () {
+	var currentTerrain = "";
+	$("input[name='terrain']").click(function () {
+		if ($(this).val() === currentTerrain) {
+			$(this).toggleClass("locked-terrain");
+		} else {
+			$('.locked-terrain').removeClass('locked-terrain');
 		}
+	});
+
+	return {
+		updateTerrain: function () {
+			currentTerrain = $("input:radio[name='terrain']:checked").val();
+		},
+		clearStickyTerrain: function () {
+			$('.locked-terrain').removeClass('locked-terrain');
+		},
 	};
 })();
 
@@ -1777,16 +1754,15 @@ var stickyMoves = (function () {
 
 function isPokeInfoGrounded(pokeInfo) {
 	var teraType = pokeInfo.find(".teraToggle").is(":checked") ? pokeInfo.find(".teraType").val() : undefined;
-	return $("#gravity").prop("checked") || (
-		  teraType ? teraType !== "Flying" : pokeInfo.find(".type1").val() !== "Flying" &&
-        teraType ? teraType !== "Flying" : pokeInfo.find(".type2").val() !== "Flying" &&
-        pokeInfo.find(".ability").val() !== "Levitate" &&
-        pokeInfo.find(".ability").val() !== "Eelevate" &&
-        pokeInfo.find(".item").val() !== "Air Balloon"
+	return $("#gravity").prop("checked") || pokeInfo.find(".item").val() === "Iron Ball" || (
+		teraType ? teraType !== "Flying" : (pokeInfo.find(".type1").val() !== "Flying" && pokeInfo.find(".type2").val() !== "Flying") &&
+		pokeInfo.find(".ability").val() !== "Levitate" && pokeInfo.find(".ability").val() !== "Eelevate" &&
+		pokeInfo.find(".item").val() !== "Air Balloon"
 	);
 }
 
 function getTerrainEffects() {
+	var terrainValue = $("input:radio[name='terrain']:checked").val();
 	var className = $(this).prop("className");
 	className = className.substring(0, className.indexOf(" "));
 	switch (className) {
@@ -1796,46 +1772,23 @@ function getTerrainEffects() {
 	case "teraToggle":
 	case "item":
 		var id = $(this).closest(".poke-info").prop("id");
-		var terrainValue = $("input:checkbox[name='terrain']:checked").val();
 		if (terrainValue === "Electric") {
 			$("#" + id).find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#" + id)));
 		} else if (terrainValue === "Misty") {
-			$("#" + id).find(".status").prop("disabled", isPokeInfoGrounded($("#" + id)));
-		}
-		break;
-	case "ability":
-		// with autoset, ability change may cause terrain change, need to consider both sides
-		var terrainValue = $("input:checkbox[name='terrain']:checked").val();
-		if (terrainValue === "Electric") {
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
-			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
-			$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
-		} else if (terrainValue === "Misty") {
-			$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
-			$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
-		} else {
-			$("#p1").find("[value='Asleep']").prop("disabled", false);
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find("[value='Asleep']").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
+			$("#" + id).find(".status").children().prop("disabled", isPokeInfoGrounded($("#" + id)));
 		}
 		break;
 	default:
-		if ($(this).prop("checked") && $(this).val() === "Electric") {
-			// need to enable status because it may be disabled by Misty Terrain before.
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
+		if (terrainValue === "Misty") {
+			$("#p1").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find(".status").children().prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else {
+			$("#p1").find(".status").children().prop("disabled", false);
+			$("#p2").find(".status").children().prop("disabled", false);
+		}
+		if (terrainValue === "Electric") {
 			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
 			$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
-		} else if ($(this).prop("checked") && $(this).val() === "Misty") {
-			$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
-			$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
-		} else {
-			$("#p1").find("[value='Asleep']").prop("disabled", false);
-			$("#p1").find(".status").prop("disabled", false);
-			$("#p2").find("[value='Asleep']").prop("disabled", false);
-			$("#p2").find(".status").prop("disabled", false);
 		}
 		break;
 	}

@@ -489,13 +489,13 @@ th {
 .right {
     float: right;
 }
-.locked-move:checked + .btn,
-.locked-move:checked + .btn:hover {
-    background: #ffff99;
-}
 
+.locked-move:checked + .btn,
+.locked-move:checked + .btn:hover,
 .locked-weather:checked + .btn,
-.locked-weather:checked + .btn:hover {
+.locked-weather:checked + .btn:hover,
+.locked-terrain:checked + .btn,
+.locked-terrain:checked + .btn:hover {
     background: #ffff99;
 }
 
@@ -606,6 +606,10 @@ select.toxic-counter {
 /* field info */
 .field-info .btn {
     font-size: 0.8em;
+}
+.global-field-effects {
+	width: 23.1em;
+	margin: 0.7em auto;
 }
 table.field {
     width: 100%;
