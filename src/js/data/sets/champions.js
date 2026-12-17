@@ -46,16 +46,18 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Turtle Power! (Bulky Attacker)": {"level":50,"ability":"Mega Launcher","item":"Blastoisinite","nature":"Modest","sps":{"hp":32,"df":2,"sa":32},"moves":["Aura Sphere","Dark Pulse","Water Pulse","Aqua Jet"]}
   },
   "Raichu": {
-    "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Lightning Rod","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]},
+    "VGC 2026 Reg M-C Fast Utility": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Fake Out","Zap Cannon","Focus Blast","Protect"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Zap Cannon","Focus Blast","Fake Out","Protect"]},
-    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]}
-  },
-  "Raichu-Mega-X": {
-    "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Electric Surge","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]}
+    "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"Lightning Rod","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]},
+    "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Static","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]}
   },
   "Raichu-Mega-Y": {
+    "VGC 2026 Reg M-C Fast Utility": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Fake Out","Zap Cannon","Focus Blast","Protect"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":29,"df":14,"sp":23},"moves":["Zap Cannon","Focus Blast","Fake Out","Protect"]},
     "BSS Reg M-C The Rat (Paralysis Spreader)": {"level":50,"ability":"No Guard","item":"Raichunite Y","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Zap Cannon","Focus Blast","Grass Knot","Substitute"]}
+  },
+  "Raichu-Mega-X": {
+    "VGC 2026 Reg M-C Utility Support": {"level":50,"ability":"Lightning Rod","item":"Raichunite X","nature":"Jolly","sps":{"hp":28,"df":10,"sp":28},"moves":["Fake Out","Volt Switch","Volt Tackle","Feint"]}
   },
   "Clefable": {
     "OU Defensive Utility": {"ability":"Magic Guard","item":"Leftovers","nature":"Bold","sps":{"hp":32,"df":32,"sd":2},"moves":["Moonblast","Stealth Rock","Flamethrower","Moonlight"]},
@@ -334,8 +336,8 @@ var SETDEX_CHAMPIONS = {
   },
   "Hippowdon": {
     "OU Mixed Wall": {"ability":"Sand Stream","item":"Leftovers","nature":"Impish","sps":{"hp":32,"df":7,"sd":27},"moves":["Stealth Rock","Earthquake","Slack Off","Whirlwind"]},
-    "BSS Reg M-C Stealth Rock": {"level":50,"ability":"Sand Stream","item":"Sitrus Berry","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Yawn","Slack Off"]},
-    "VGC 2026 Reg M-C Showdown Usage": {"level":50,"ability":"Sand Stream","item":"Leftovers","nature":"Careful","sps":{"hp":32,"df":6,"sd":28},"moves":["Protect","High Horsepower","Yawn","Stone Edge"]}
+    "VGC 2026 Reg M-C Bulky Support": {"level":50,"ability":"Sand Stream","item":"Leftovers","nature":"Careful","sps":{"hp":32,"df":6,"sd":28},"moves":["High Horsepower","Stone Edge","Yawn","Protect"]},
+    "BSS Reg M-C Stealth Rock": {"level":50,"ability":"Sand Stream","item":"Sitrus Berry","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Yawn","Slack Off"]}
   },
   "Mamoswine": {
     "VGC 2026 Reg M-C Sash Attacker": {"level":50,"ability":"Oblivious","item":"Focus Sash","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Ice Shard","High Horsepower","Icicle Crash","Protect"]},
@@ -539,7 +541,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Rillaboom": {
     "OU Life Orb": {"ability":"Grassy Surge","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
-    "OU Terrain Extender": {"ability":"Grassy Surge","item":"Terrain Extender","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
+    "OU Utility": {"ability":"Grassy Surge","item":"Terrain Extender","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
     "VGC 2026 Reg M-C Bulky Offensive": {"level":50,"ability":"Grassy Surge","item":"Miracle Seed","nature":"Adamant","sps":{"hp":32,"at":32,"sd":2},"moves":["Fake Out","Grassy Glide","Wood Hammer","High Horsepower"]},
     "BSS Reg M-C Showdown Usage": {"level":50,"ability":"Grassy Surge","item":"Miracle Seed","nature":"Adamant","sps":{"hp":32,"at":32,"sp":2},"moves":["Grassy Glide","U-turn","High Horsepower","Drum Beating"]}
   },
