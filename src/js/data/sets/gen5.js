@@ -1264,8 +1264,8 @@ var SETDEX_BW = {
     "RU Tank": {"ability":"Rock Head","item":"Eviolite","nature":"Adamant","evs":{"hp":88,"at":252,"sd":84,"sp":84},"moves":["Stealth Rock","Earthquake","Rock Blast","Megahorn"]},
     "RU Choice Band": {"ability":"Rock Head","item":"Choice Band","nature":"Adamant","evs":{"hp":36,"at":252,"sp":220},"moves":["Earthquake","Stone Edge","Megahorn","Double-Edge"]},
     "RU Rock Polish": {"ability":"Rock Head","item":"Life Orb","nature":"Jolly","evs":{"hp":40,"at":252,"sp":216},"moves":["Rock Polish","Earthquake","Stone Edge","Megahorn"]},
-    "Doubles OU Showdown Usage": {"ability":"Lightning Rod","item":"Eviolite","nature":"Adamant","evs":{"hp":220,"at":156,"df":4,"sd":122,"sp":8},"moves":["Rock Slide","Drill Run","Protect","Substitute"]},
-    "VGC 2013 Showdown Usage": {"level":50,"ability":"Lightning Rod","item":"Eviolite","nature":"Adamant","evs":{"hp":68,"at":236,"df":4,"sd":196,"sp":4},"moves":["Drill Run","Protect","Megahorn","Stone Edge"]}
+    "VGC 2013 Bulky Attacker": {"level":50,"ability":"Lightning Rod","item":"Eviolite","nature":"Brave","ivs":{"sp":0},"evs":{"hp":212,"at":156,"sd":140},"moves":["Drill Run","Rock Slide","Substitute","Protect"]},
+    "Doubles OU Showdown Usage": {"ability":"Lightning Rod","item":"Eviolite","nature":"Adamant","evs":{"hp":220,"at":156,"df":4,"sd":122,"sp":8},"moves":["Rock Slide","Drill Run","Protect","Substitute"]}
   },
   "Chansey": {
     "OU Support": {"ability":"Natural Cure","item":"Eviolite","nature":"Bold","evs":{"hp":252,"df":252,"sd":4},"moves":["Soft-Boiled","Aromatherapy","Toxic","Seismic Toss"]},

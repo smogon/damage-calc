@@ -306,10 +306,10 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Swords Dance": {"level":50,"ability":"Scrappy","item":"Lopunnite","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Close Combat","Fake Out","Triple Axel"]}
   },
   "Garchomp": {
-    "OU Mixed Life Orb": {"ability":"Rough Skin","item":"Life Orb","nature":"Naive","sps":{"at":2,"sa":32,"sp":32},"moves":["Draco Meteor","Earthquake","Flamethrower","Stealth Rock"]},
-    "OU TankChomp": {"ability":"Rough Skin","item":"Leftovers","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Dragon Tail","Spikes"]},
+    "OU TankChomp": {"ability":"Rough Skin","item":"Rocky Helmet","nature":"Impish","sps":{"hp":32,"df":32,"sd":2},"moves":["Stealth Rock","Earthquake","Dragon Tail","Spikes"]},
     "OU Swords Dance": {"ability":"Rough Skin","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Swords Dance","Scale Shot","Earthquake","Fire Fang"]},
     "OU Choice Scarf": {"ability":"Rough Skin","item":"Choice Scarf","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Outrage","Stone Edge","Poison Jab"]},
+    "OU Mixed Life Orb": {"ability":"Rough Skin","item":"Life Orb","nature":"Naive","sps":{"at":2,"sa":32,"sp":32},"moves":["Draco Meteor","Earthquake","Flamethrower","Stealth Rock"]},
     "VGC 2026 Reg M-C Choice Scarf Attacker": {"level":50,"ability":"Rough Skin","item":"Choice Scarf","nature":"Adamant","sps":{"hp":14,"at":20,"sp":32},"moves":["Stomping Tantrum","Earthquake","Dragon Claw","Rock Slide"]},
     "VGC 2026 Reg M-C Mega Fast Attacker": {"level":50,"ability":"Rough Skin","item":"Garchompite Z","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Dragon Pulse","Power Gem","Earth Power","Protect"]},
     "VGC 2026 Reg M-C Fast Attacker": {"level":50,"ability":"Rough Skin","item":"Life Orb","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Earthquake","Dragon Claw","Rock Slide","Protect"]},
