@@ -356,7 +356,7 @@ var weatherAbilities = {
 	"Primordial Sea": "heavy-rain",
 	"Delta Stream": "strong-winds",
 };
-var weatherAbilitiesSVChampions = structuredClone(weatherAbilities);
+var weatherAbilitiesSVChampions = JSON.parse(JSON.stringify(weatherAbilities));
 weatherAbilitiesSVChampions["Snow Warning"] = "snow";
 var lastAutoWeather = ["clear", "clear"];
 
