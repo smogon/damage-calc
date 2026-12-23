@@ -2014,6 +2014,28 @@ describe('calc', () => {
         });
       });
 
+      test('Flash Fire should boost Fire-type moves when toggled on', () => {
+        const heatran = Pokemon('Heatran', {ability: 'Flash Fire'});
+        const activated = Pokemon('Heatran', {ability: 'Flash Fire', abilityOn: true});
+        const defender = Pokemon('Garchomp');
+        const sideBoost = Field({attackerSide: {isFireBoost: true}});
+
+        const heatWave = Move('Heat Wave');
+        const boosted = calculate(activated, defender, heatWave);
+        const unboosted = calculate(heatran, defender, heatWave);
+        expect(boosted.range()[0]).toBeGreaterThan(unboosted.range()[0]);
+        expect(boosted.range()[1]).toBeGreaterThan(unboosted.range()[1]);
+        expect(boosted.desc()).toContain('Flash Fire Heatran Heat Wave');
+
+        // The ability toggle and the side toggle are the same boost, so they shouldn't stack
+        expect(calculate(heatran, defender, heatWave, sideBoost).range()).toEqual(boosted.range());
+        expect(calculate(activated, defender, heatWave, sideBoost).range()).toEqual(boosted.range());
+
+        const earthPower = Move('Earth Power');
+        expect(calculate(activated, defender, earthPower).range())
+          .toEqual(calculate(heatran, defender, earthPower).range());
+      });
+
       test('items absent from the format should not crash the calc', () => {
         const attacker = Pokemon('Kingambit', {nature: 'Adamant'});
         const holder = Pokemon('Incineroar', {nature: 'Impish', item: 'Black Sludge'});
