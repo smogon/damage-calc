@@ -1935,8 +1935,9 @@ var SETDEX_SS = {
     "National Dex Utility": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"df":52,"sd":100,"sp":112},"moves":["Earthquake","Defog","U-turn","Roost"]},
     "National Dex Swords Dance": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"df":52,"sd":192,"sp":20},"moves":["Swords Dance","Roost","Earthquake","Facade"]},
     "National Dex Monotype Utility (Flying)": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"df":20,"sd":68,"sp":176},"moves":["Earthquake","Knock Off","Defog","Roost"]},
-    "BDSP OU Utility": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"sd":144,"sp":120},"moves":["Earthquake","U-turn","Defog","Roost"]},
-    "BDSP OU Swords Dance": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"sd":144,"sp":120},"moves":["Earthquake","Facade","Roost","Swords Dance"]}
+    "BDSP OU Pivot": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"sd":144,"sp":120},"moves":["Earthquake","U-turn","Roost","Defog"]},
+    "BDSP OU Wall": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"sd":144,"sp":120},"moves":["Earthquake","Knock Off","Defog","Roost"]},
+    "BDSP OU Swords Dance": {"ability":"Poison Heal","item":"Toxic Orb","nature":"Jolly","evs":{"hp":244,"sd":48,"sp":216},"moves":["Swords Dance","Earthquake","Facade","Roost"]}
   },
   "Mamoswine": {
     "OU Choice Band": {"ability":"Thick Fat","item":"Choice Band","nature":"Adamant","evs":{"at":252,"df":4,"sp":252},"moves":["Icicle Crash","Earthquake","Ice Shard","Knock Off"]},

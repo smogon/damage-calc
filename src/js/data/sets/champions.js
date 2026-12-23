@@ -265,11 +265,13 @@ var SETDEX_CHAMPIONS = {
   "Salamence": {
     "VGC 2026 Reg M-C Special Attacker": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Draco Meteor","Tailwind","Protect"]},
     "BSS Reg M-C Bulky Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Adamant","sps":{"hp":18,"at":15,"df":3,"sp":30},"moves":["Dragon Dance","Double-Edge","Earthquake","Roost"]},
+    "BSS Reg M-C Mixed Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Naive","sps":{"at":20,"sa":14,"sp":32},"moves":["Dragon Dance","Double-Edge","Draco Meteor","Fire Blast"]},
     "OU Showdown Usage": {"ability":"Intimidate","item":"Rocky Helmet","nature":"Adamant","sps":{"hp":1,"at":32,"sd":1,"sp":32},"moves":["Earthquake","Dragon Dance","Draco Meteor","Temper Flare"]}
   },
   "Salamence-Mega": {
     "VGC 2026 Reg M-C Special Attacker": {"level":50,"ability":"Aerilate","item":"Salamencite","nature":"Timid","sps":{"hp":2,"sa":32,"sp":32},"moves":["Hyper Voice","Draco Meteor","Tailwind","Protect"]},
-    "BSS Reg M-C Bulky Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Adamant","sps":{"hp":18,"at":15,"df":3,"sp":30},"moves":["Dragon Dance","Double-Edge","Earthquake","Roost"]}
+    "BSS Reg M-C Bulky Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Adamant","sps":{"hp":18,"at":15,"df":3,"sp":30},"moves":["Dragon Dance","Double-Edge","Earthquake","Roost"]},
+    "BSS Reg M-C Mixed Dragon Dance": {"level":50,"ability":"Intimidate","item":"Salamencite","nature":"Naive","sps":{"at":20,"sa":14,"sp":32},"moves":["Dragon Dance","Double-Edge","Draco Meteor","Fire Blast"]}
   },
   "Metagross": {
     "OU All-out Attacker": {"ability":"Clear Body","item":"Metagrossite","nature":"Jolly","sps":{"at":32,"sd":2,"sp":32},"moves":["Psychic Fangs","Meteor Mash","Earthquake","Thunder Punch"]},
