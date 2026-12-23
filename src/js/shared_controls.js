@@ -274,12 +274,10 @@ $(".ability").bind("keyup change", function () {
 
 	var TOGGLE_ABILITIES = {
 		on: ['Intimidate', 'Slow Start', 'Teraform Zero'],
-		off: ['Flash Fire', 'Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'],
+		off: ['Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'],
 	};
-
-	if (gen !== 8) {
-		TOGGLE_ABILITIES.on.push('Intrepid Sword', 'Dauntless Shield');
-	}
+	if (gen !== 8) TOGGLE_ABILITIES.on.push('Intrepid Sword', 'Dauntless Shield');
+	if (gen !== 0) TOGGLE_ABILITIES.off.push('Flash Fire');
 
 	if (TOGGLE_ABILITIES.on.indexOf(ability) >= 0) {
 		$(this).closest(".poke-info").find(".abilityToggle").show();
