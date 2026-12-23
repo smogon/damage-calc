@@ -274,12 +274,10 @@ $(".ability").bind("keyup change", function () {
 
 	var TOGGLE_ABILITIES = {
 		on: ['Intimidate', 'Slow Start', 'Teraform Zero'],
-		off: ['Flash Fire', 'Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'],
+		off: ['Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'],
 	};
-
-	if (gen !== 8) {
-		TOGGLE_ABILITIES.on.push('Intrepid Sword', 'Dauntless Shield');
-	}
+	if (gen !== 8) TOGGLE_ABILITIES.on.push('Intrepid Sword', 'Dauntless Shield');
+	if (gen !== 0) TOGGLE_ABILITIES.off.push('Flash Fire');
 
 	if (TOGGLE_ABILITIES.on.indexOf(ability) >= 0) {
 		$(this).closest(".poke-info").find(".abilityToggle").show();
@@ -491,14 +489,13 @@ $(".move-selector").change(function () {
 			}
 		}
 		moveGroupObj.children(".move-hits").show();
-		var pokemon = $(this).closest(".poke-info");
 
 		var moveHits = 3;
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
-		} else if (pokemon.find('.ability').val() === 'Skill Link') {
+		} else if (pokeObj.find('.ability').val() === 'Skill Link') {
 			moveHits = 5;
-		} else if (pokemon.find(".item").val() === 'Loaded Dice') {
+		} else if (pokeObj.find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
 		}
 
@@ -559,7 +556,7 @@ $(".item").change(function () {
 	}
 
 	autosetQP(pokeObj);
-	pokeObj.find('.item').attr('data-prev', itemName);
+	$(this).attr('data-prev', itemName);
 });
 
 function smogonAnalysis(pokemonName) {
