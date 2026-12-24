@@ -306,7 +306,9 @@ export function calculateDPP(
     for (let times = 1; times < numAttacks; times++) {
       usedItems = checkMultihitBoost(gen, attacker, defender, move,
         field, desc, usedItems[0], usedItems[1]);
-      let newBasePower = calculateBasePowerDPP(gen, attacker, defender, move, field, desc);
+      let newBasePower = calculateBasePowerDPP(
+        gen, attacker, defender, move, field, desc, times + 1
+      );
       newBasePower = calculateBPModsDPP(attacker, defender, move, field, desc, newBasePower);
       const newAtk = calculateAttackDPP(gen, attacker, defender, move, field, desc, isCritical);
       let baseDamage = Math.floor(
@@ -318,7 +320,13 @@ export function calculateDPP(
         baseDamage = Math.floor(baseDamage * 0.5);
         desc.isBurned = true;
       }
-      baseDamage = calculateFinalModsDPP(baseDamage, attacker, move, field, desc, isCritical);
+
+      if (move.timesUsed! > 1 && attacker.hasItem('Metronome')) {
+        if (!move.timesUsedWithMetronome) desc.attackerItem = attacker.item;
+        move.timesUsedWithMetronome! += 1;
+      }
+
+      baseDamage = calculateFinalModsDPP(baseDamage, attacker, move, field, desc, isCritical, times);
 
       const damageArray = [];
       for (let i = 0; i < 16; i++) {
@@ -672,6 +680,7 @@ function calculateFinalModsDPP(
   field: Field,
   desc: RawDesc,
   isCritical = false,
+  hitCount = 0
 ) {
   const isPhysical = move.category === 'Physical';
   if (!isCritical) {
@@ -732,7 +741,7 @@ function calculateFinalModsDPP(
       metronomeMult = 1 + 0.1 * timesUsedWithMetronome;
     }
     baseDamage = Math.floor(baseDamage * metronomeMult);
-    desc.attackerItem = attacker.item;
+    if (hitCount === 0) desc.attackerItem = 'Metronome+' + move.timesUsedWithMetronome;
   }
 
   return baseDamage;
