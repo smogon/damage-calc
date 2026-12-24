@@ -332,8 +332,7 @@ export function getKOChance(
     // using the number of hits we can determine the type of KO we are checking for
     // chance is the value that is returned by this function,
     // and is the higher of the two chance parameters
-    const KOTurnText = n === 1 ? 'OHKO'
-      : (multipleTurns ? `KO` : `${n}HKO`);
+    const KOTurnText = n === 1 ? 'OHKO' : (multipleTurns ? 'KO' : `${n}HKO`);
     let text = qualifier;
     let chance = undefined;
     if (chanceWithoutEot === undefined || chanceWithEot === undefined) {
@@ -426,7 +425,7 @@ export function getKOChance(
       toxicCounter
     );
     return KOChance(0, chance, move.timesUsed, true);
- }
+  }
 
   return {chance: 0, n: 0, text: ''};
 }
@@ -760,7 +759,7 @@ function computeKOChance(
     for (let i = 0; i < timesUsed; i++) {
       toxicDamage = Math.floor((toxicCounter * maxHP) / 16);
       eotTotal -= toxicDamage;
-      toxicCounter++
+      toxicCounter++;
     }
   }
   const n = damage.length;

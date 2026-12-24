@@ -326,7 +326,9 @@ export function calculateDPP(
         move.timesUsedWithMetronome! += 1;
       }
 
-      baseDamage = calculateFinalModsDPP(baseDamage, attacker, move, field, desc, isCritical, times);
+      baseDamage = calculateFinalModsDPP(
+        baseDamage, attacker, move, field, desc, isCritical, times
+      );
 
       const damageArray = [];
       for (let i = 0; i < 16; i++) {
