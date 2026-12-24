@@ -333,7 +333,7 @@ export function getKOChance(
     // chance is the value that is returned by this function,
     // and is the higher of the two chance parameters
     const KOTurnText = n === 1 ? 'OHKO'
-      : (multipleTurns ? `KO in ${n} turns` : `${n}HKO`);
+      : (multipleTurns ? `KO` : `${n}HKO`);
     let text = qualifier;
     let chance = undefined;
     if (chanceWithoutEot === undefined || chanceWithEot === undefined) {
@@ -354,7 +354,7 @@ export function getKOChance(
       // I have it so that the text specifies the chance of the OHKO without eot damage,
       // because it might matter in some scenarios
       // eg. if your opponent has a move that can OHKO you but you're faster,
-      // it might be important to get the OKKO before they can move
+      // it might be important to get the OHKO before they can move
       if (chanceWithEot === 1) {
         text += `${roundChance(chanceWithoutEot)}% chance to ${KOTurnText}${hazardsText} ` +
           `(guaranteed ${KOTurnText}${afterTextNoHazards})`;
@@ -381,7 +381,7 @@ export function getKOChance(
     return {chance, n, text};
   }
 
-  if ((move.timesUsed === 1 && move.timesUsedWithMetronome === 1) || move.isZ) {
+  if (move.timesUsed === 1) {
     const chance = computeKOChance(
       damage, 0, 1, 1, defender.curHP() - hazards.damage, defender.maxHP(), 0
     );
@@ -419,30 +419,14 @@ export function getKOChance(
     const chance = computeKOChance(
       damage,
       eot.damage,
-      move.hits || 1,
-      move.timesUsed || 1,
+      1,
+      move.timesUsed,
       defender.maxHP() - hazards.damage,
       defender.maxHP(),
       toxicCounter
     );
-    if (chance > 0) return KOChance(0, chance, move.timesUsed, chance === 1);
-
-    if (
-      predictTotal(
-        damage[0], eot.damage, move.timesUsed, defender.maxHP(), toxicCounter, true
-      ) >= defender.curHP() - hazards.damage
-    ) {
-      return KOChance(0, 1, move.timesUsed, true);
-    } else if (
-      predictTotal(
-        damage[damage.length - 1], eot.damage, move.timesUsed, defender.maxHP(), toxicCounter, true
-      ) >= defender.curHP() - hazards.damage
-    ) {
-      // possible but no real idea
-      return KOChance(undefined, undefined, move.timesUsed, true);
-    }
-    return KOChance(0, 0, move.timesUsed, move.timesUsed > 1);
-  }
+    return KOChance(0, chance, move.timesUsed, true);
+ }
 
   return {chance: 0, n: 0, text: ''};
 }
@@ -764,7 +748,7 @@ function getEndOfTurn(
 function computeKOChance(
   damage: number[],
   eot: number,
-  hits: number,
+  turns: number,
   timesUsed: number,
   curHP: number,
   maxHP: number,
@@ -780,7 +764,7 @@ function computeKOChance(
     }
   }
   const n = damage.length;
-  if (hits === 1 || timesUsed > 1) {
+  if (turns === 1) {
     // since recovery happens before toxic damage (and therefore always reduces toxic damage)
     // ignore end-of-turn for the hit that KOs if the net healing is greater than zero
     // so that the pokemon doesnt "revive" from being KO'd
@@ -801,7 +785,7 @@ function computeKOChance(
       c = computeKOChance(
         damage,
         eot,
-        hits - 1,
+        turns - 1,
         timesUsed,
         curHP - damage[i] + eot - toxicDamage,
         maxHP,
@@ -827,7 +811,6 @@ function predictTotal(
   turns: number,
   maxHP: number,
   toxicCounter: number,
-  singleHit = false,
 ) {
   let eotTotal = eot * turns;
   let toxicDamage = 0;
@@ -842,8 +825,6 @@ function predictTotal(
   // on the last turn the pokemon has been ko'd by the attack
   // and should not be able to heal after fainting
   if (eot - toxicDamage > 0) eotTotal += toxicDamage - eot;
-
-  if (singleHit) return damage - eotTotal;
   return damage * turns - eotTotal;
 }
 
