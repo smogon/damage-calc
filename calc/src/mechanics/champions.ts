@@ -462,6 +462,10 @@ export function calculateChampions(
 
       if (move.timesUsed! > 1) {
         stabMod = getStabMod(attacker, move, desc);
+        if (attacker.hasItem('Metronome')) {
+          if (!move.timesUsedWithMetronome) desc.attackerItem = attacker.item;
+          move.timesUsedWithMetronome! += 1;
+        }
       }
 
       const newBasePower = calculateBasePowerChampions(
@@ -1205,7 +1209,7 @@ export function calculateFinalModsChampions(
     } else {
       finalMods.push(8192);
     }
-    desc.attackerItem = attacker.item;
+    if (hitCount === 0) desc.attackerItem = 'Metronome+' + move.timesUsedWithMetronome;
   }
 
   if (move.hasType(getBerryResistType(defender.item)) &&

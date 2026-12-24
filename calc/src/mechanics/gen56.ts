@@ -398,6 +398,10 @@ export function calculateBWXY(
       if (move.timesUsed! > 1) {
         // Adaptability does not change between hits of a multihit, only between turns
         stabMod = getStabMod(attacker, move, desc);
+        if (attacker.hasItem('Metronome')) {
+          if (!move.timesUsedWithMetronome) desc.attackerItem = attacker.item;
+          move.timesUsedWithMetronome! += 1;
+        }
       }
 
       const newBasePower = calculateBasePowerBWXY(
@@ -1134,7 +1138,7 @@ function calculateFinalModsBWXY(
     } else {
       finalMods.push(8192);
     }
-    desc.attackerItem = attacker.item;
+    if (hitCount === 0) desc.attackerItem = 'Metronome+' + move.timesUsedWithMetronome;
   }
 
   if (attacker.hasItem('Expert Belt') && typeEffectiveness > 1 && !move.isZ) {
