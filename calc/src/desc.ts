@@ -521,13 +521,15 @@ function getHazards(gen: Generation, defender: Pokemon, defenderSide: Side) {
   if (defender.hasItem('Heavy-Duty Boots')) {
     return {damage, texts};
   }
+  // Entry hazards hit before Mimicry changes the type
+  const types = defender.hasAbility('Mimicry') ? defender.species.types : defender.types;
   if (defenderSide.isSR && !defender.hasAbility('Magic Guard', 'Mountaineer')) {
     const rockType = gen.types.get('rock' as ID)!;
     const effectiveness =
       defender.teraType && defender.teraType !== 'Stellar'
         ? rockType.effectiveness[defender.teraType]!
-        : rockType.effectiveness[defender.types[0]]! *
-          (defender.types[1] ? rockType.effectiveness[defender.types[1]]! : 1);
+        : rockType.effectiveness[types[0]]! *
+          (types[1] ? rockType.effectiveness[types[1]]! : 1);
     damage += Math.max(Math.floor((effectiveness * defender.maxHP()) / 8), 1);
     texts.push('Stealth Rock');
   }
@@ -536,8 +538,8 @@ function getHazards(gen: Generation, defender: Pokemon, defenderSide: Side) {
     const effectiveness =
       defender.teraType && defender.teraType !== 'Stellar'
         ? steelType.effectiveness[defender.teraType]!
-        : steelType.effectiveness[defender.types[0]]! *
-          (defender.types[1] ? steelType.effectiveness[defender.types[1]]! : 1);
+        : steelType.effectiveness[types[0]]! *
+          (types[1] ? steelType.effectiveness[types[1]]! : 1);
     damage += Math.max(Math.floor((effectiveness * defender.maxHP()) / 8), 1);
     texts.push('Steelsurge');
   }
@@ -1145,12 +1147,12 @@ function serializeText(arr: string[]) {
 }
 
 /**
- * @returns types as "type1/type2" if the Pokemon's species types were manually overridden.
+ * @returns types as "type1/type2" if the Pokemon's types differ from its species' types.
  */
 function getOverriddenTypes(pokemon: Pokemon) {
   const expect = pokemon.gen.species.get(pokemon.species.id)?.types?.filter(Boolean);
   if (!expect) return undefined;
-  const actual = pokemon.species.types.filter(Boolean);
+  const actual = pokemon.types.filter(Boolean);
   if (expect.length !== actual.length || actual.some((t, i) => t !== expect[i])) {
     return `${actual.join('/')}-type`;
   }
