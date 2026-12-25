@@ -23,6 +23,7 @@ import {
   checkInfiltrator,
   checkIntimidate,
   checkItem,
+  checkMimicry,
   checkMultihitBoost,
   checkSeedBoost,
   checkTeraformZero,
@@ -230,6 +231,10 @@ export function calculateSMSSSV(
       attacker.ability = '' as AbilityName;
     }
   }
+
+  // after Neutralizing Gas, which stops Mimicry
+  checkMimicry(attacker, field.terrain);
+  checkMimicry(defender, field.terrain);
 
   // Merciless does not ignore Shell Armor, damage dealt to a poisoned Pokemon with Shell Armor
   // will not be a critical hit (UltiMario)
