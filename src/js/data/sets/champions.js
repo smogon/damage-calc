@@ -453,6 +453,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Aegislash": {
     "OU Bulky Swords Dance": {"ability":"Stance Change","item":"Colbur Berry","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Swords Dance","Poltergeist","Close Combat","Shadow Sneak"]},
+    "OU Choice Band": {"ability":"Stance Change","item":"Choice Band","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Close Combat","Shadow Sneak","Iron Head"]},
     "OU Special Attacker": {"ability":"Stance Change","item":"Spell Tag","nature":"Rash","sps":{"hp":23,"sa":32,"sp":11},"moves":["Shadow Ball","Shadow Sneak","Close Combat","King's Shield"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Poltergeist","Shadow Sneak","Iron Head","King's Shield"]},
     "BSS Reg M-C Physical Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":32,"at":32,"df":2},"moves":["Poltergeist","Shadow Sneak","Swords Dance","Close Combat"]},
@@ -460,6 +461,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Aegislash-Blade": {
     "OU Bulky Swords Dance": {"ability":"Stance Change","item":"Colbur Berry","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Swords Dance","Poltergeist","Close Combat","Shadow Sneak"]},
+    "OU Choice Band": {"ability":"Stance Change","item":"Choice Band","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Close Combat","Shadow Sneak","Iron Head"]},
     "OU Special Attacker": {"ability":"Stance Change","item":"Spell Tag","nature":"Rash","sps":{"hp":23,"sa":32,"sp":11},"moves":["Shadow Ball","Shadow Sneak","Close Combat","King's Shield"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Poltergeist","Shadow Sneak","Iron Head","King's Shield"]},
     "BSS Reg M-C Physical Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":32,"at":32,"df":2},"moves":["Poltergeist","Shadow Sneak","Swords Dance","Close Combat"]},
@@ -467,6 +469,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Aegislash-Shield": {
     "OU Bulky Swords Dance": {"ability":"Stance Change","item":"Colbur Berry","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Swords Dance","Poltergeist","Close Combat","Shadow Sneak"]},
+    "OU Choice Band": {"ability":"Stance Change","item":"Choice Band","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Close Combat","Shadow Sneak","Iron Head"]},
     "OU Special Attacker": {"ability":"Stance Change","item":"Spell Tag","nature":"Rash","sps":{"hp":23,"sa":32,"sp":11},"moves":["Shadow Ball","Shadow Sneak","Close Combat","King's Shield"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Poltergeist","Shadow Sneak","Iron Head","King's Shield"]},
     "BSS Reg M-C Physical Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":32,"at":32,"df":2},"moves":["Poltergeist","Shadow Sneak","Swords Dance","Close Combat"]},
@@ -474,6 +477,7 @@ var SETDEX_CHAMPIONS = {
   },
   "Aegislash-Both": {
     "OU Bulky Swords Dance": {"ability":"Stance Change","item":"Colbur Berry","nature":"Adamant","sps":{"hp":26,"at":32,"sp":8},"moves":["Swords Dance","Poltergeist","Close Combat","Shadow Sneak"]},
+    "OU Choice Band": {"ability":"Stance Change","item":"Choice Band","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Poltergeist","Close Combat","Shadow Sneak","Iron Head"]},
     "OU Special Attacker": {"ability":"Stance Change","item":"Spell Tag","nature":"Rash","sps":{"hp":23,"sa":32,"sp":11},"moves":["Shadow Ball","Shadow Sneak","Close Combat","King's Shield"]},
     "VGC 2026 Reg M-C Bulky Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Poltergeist","Shadow Sneak","Iron Head","King's Shield"]},
     "BSS Reg M-C Physical Attacker": {"level":50,"ability":"Stance Change","item":"Spell Tag","nature":"Adamant","sps":{"hp":32,"at":32,"df":2},"moves":["Poltergeist","Shadow Sneak","Swords Dance","Close Combat"]},
@@ -502,6 +506,7 @@ var SETDEX_CHAMPIONS = {
     "OU Grassy Terrain Sweeper": {"ability":"Unburden","item":"Grassy Seed","nature":"Adamant","sps":{"hp":27,"at":32,"sp":7},"moves":["Swords Dance","Acrobatics","Close Combat","Substitute"]}
   },
   "Incineroar": {
+    "VGC 2026 Reg M-C Intimidate Pivot": {"level":50,"ability":"Intimidate","item":"Sitrus Berry","nature":"Careful","sps":{"hp":30,"df":12,"sd":23,"sp":1},"moves":["Fake Out","Flare Blitz","Throat Chop","Parting Shot"]},
     "VGC 2026 Reg M-C Pivot Support": {"level":50,"ability":"Intimidate","item":"Sitrus Berry","nature":"Impish","sps":{"hp":32,"sd":11,"sp":23},"moves":["Flare Blitz","Throat Chop","Fake Out","Parting Shot"]},
     "VGC 2026 Reg M-C Fake Out Pivot": {"level":50,"ability":"Intimidate","item":"Sitrus Berry","nature":"Careful","sps":{"hp":32,"df":20,"sd":12,"sp":2},"moves":["Fake Out","Flare Blitz","Throat Chop","Parting Shot"]}
   },
