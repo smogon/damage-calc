@@ -1324,6 +1324,14 @@ describe('calc', () => {
         );
       });
 
+      test('Revelation Dance should be Normal-type as a Z-Move', () => {
+        const oricorio = Pokemon('Oricorio-Sensu', {item: 'Normalium Z'});
+        const zMove = Move('Revelation Dance', {useZ: true, item: 'Normalium Z'});
+        expect(calculate(oricorio, Pokemon('Mew'), zMove).range()).toEqual([124, 146]);
+        expect(calculate(oricorio, Pokemon('Gengar'), zMove).range()).toEqual([0, 0]);
+        expect(calculate(oricorio, Pokemon('Gengar'), Move('Revelation Dance')).move.type).toBe('Ghost');
+      });
+
       test('Z-Move critical hits', () => {
         const zMove = Move('Wood Hammer', {useZ: true, isCrit: true});
         const result = calculate(abomasnow, hoopa, zMove);
