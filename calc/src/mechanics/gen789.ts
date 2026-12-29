@@ -1506,12 +1506,12 @@ export function calculateAtModsSMSSSV(
       (attacker.hasItem('Deep Sea Tooth') &&
        attacker.named('Clamperl') &&
        move.category === 'Special') ||
-      (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu') && !move.isZ)
+      (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu'))
   ) {
     atMods.push(8192);
     desc.attackerItem = attacker.item;
     // Choice Band/Scarf/Specs move lock and stat boosts are ignored during Dynamax (Anubis)
-  } else if (!move.isZ && !move.isMax &&
+  } else if (!move.isMax &&
     ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
       (attacker.hasItem('Choice Specs') && move.category === 'Special'))
   ) {
@@ -1799,7 +1799,7 @@ export function calculateFinalModsSMSSSV(
     desc.defenderAbility = defender.ability;
   }
 
-  if (attacker.hasItem('Expert Belt') && typeEffectiveness > 1 && !move.isZ) {
+  if (attacker.hasItem('Expert Belt') && typeEffectiveness > 1) {
     finalMods.push(4915);
     desc.attackerItem = attacker.item;
   } else if (attacker.hasItem('Life Orb')) {
