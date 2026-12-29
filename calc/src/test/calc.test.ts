@@ -678,6 +678,36 @@ describe('calc', () => {
         );
       });
     });
+
+    inGens([4, 9], ({gen, calculate, Pokemon, Move}) => {
+      test(`Metronome item (Gen ${gen})`, () => {
+        const hitmontop = Pokemon('Hitmontop', {item: 'Metronome'});
+        const tripleKick = Move('Triple Kick', {timesUsedWithMetronome: 1});
+        const machPunch = Move('Mach Punch', {timesUsed: 2});
+        const result = calculate(hitmontop, Pokemon('Infernape'), tripleKick);
+        const result2 = calculate(hitmontop, Pokemon('Infernape'), machPunch);
+        if (gen === 4) {
+          expect(result.range()).toEqual([92, 110]);
+          expect(result.desc()).toBe(
+            '0 Atk Metronome+1 Hitmontop Triple Kick (60 BP) (3 hits) vs. 0 HP / 0 Def Infernape: 92-110 (31.3 - 37.5%) -- 89.3% chance to 3HKO'
+          );
+          expect(result2.range()).toEqual([115, 138]);
+          expect(result2.desc()).toBe(
+            '0 Atk Metronome Hitmontop Mach Punch over 2 turns vs. 0 HP / 0 Def Infernape: 115-138 (39.2 - 47%) -- not a KO'
+          );
+        } else {
+          expect(result.range()).toEqual([102, 122]);
+          expect(result.desc()).toBe(
+            '0 Atk Metronome+1 Hitmontop Triple Kick (60 BP) (3 hits) vs. 0 HP / 0 Def Infernape: 102-122 (34.8 - 41.6%) -- guaranteed 3HKO'
+          );
+          expect(result2.range()).toEqual([121, 145]);
+          expect(result2.desc()).toBe(
+            '0 Atk Metronome Hitmontop Mach Punch over 2 turns vs. 0 HP / 0 Def Infernape: 121-145 (41.2 - 49.4%) -- not a KO'
+          );
+        }
+      });
+    });
+
     // For the EoT tests, 5+ turns is tested separately because it uses the predictTotal instead of computeKOChance, and the code is different for each function
     inGens([3, 9], ({gen, calculate, Pokemon, Move}) => {
       // Mew has 100 Max Health, and Seismic Toss does 25 damage. Leftovers heals 6 HP

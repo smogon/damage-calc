@@ -715,10 +715,14 @@ export function calculateSMSSSV(
       if (move.timesUsed! > 1) {
         // Adaptability does not change between hits of a multihit, only between turns
         preStellarStabMod = getStabMod(attacker, move, desc);
-        // Hack to make Tera Shell with multihit moves, but not over multiple turns
-        typeEffectiveness = turn2typeEffectiveness;
         // Stellar damage boost applies for 1 turn, but all hits of multihit.
         stabMod = getStellarStabMod(attacker, move, preStellarStabMod, times);
+        if (attacker.hasItem('Metronome')) {
+          if (!move.timesUsedWithMetronome) desc.attackerItem = attacker.item;
+          move.timesUsedWithMetronome! += 1;
+        }
+        // Hack to make Tera Shell with multihit moves, but not over multiple turns
+        typeEffectiveness = turn2typeEffectiveness;
       }
 
       const newBasePower = calculateBasePowerSMSSSV(
@@ -1812,7 +1816,7 @@ export function calculateFinalModsSMSSSV(
     } else {
       finalMods.push(8192);
     }
-    desc.attackerItem = attacker.item;
+    if (hitCount === 0) desc.attackerItem = 'Metronome+' + move.timesUsedWithMetronome;
   }
 
   if (move.hasType(getBerryResistType(defender.item)) &&
