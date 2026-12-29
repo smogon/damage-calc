@@ -287,7 +287,7 @@ export function calculateSMSSSV(
       (field.hasTerrain('Psychic') && isGrounded(defender, field))))) {
       desc.moveType = type;
     }
-  } else if (move.originalName === 'Revelation Dance') {
+  } else if (move.originalName === 'Revelation Dance' && !move.isZ) {
     if (attacker.teraType) {
       type = attacker.teraType;
     } else if (attacker.types[0] === '???' && attacker.types[1]) {
