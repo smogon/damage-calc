@@ -295,8 +295,11 @@ export function calculateSMSSSV(
     } else {
       type = attacker.types[0];
     }
-  } else if (move.named('Aura Wheel') && attacker.named('Morpeko-Hangry')) {
+  } else if (move.originalName === 'Aura Wheel' && attacker.named('Morpeko-Hangry')) {
     type = 'Dark';
+    if (move.isMax) {
+      desc.moveType = type;
+    }
   } else if (move.named('Raging Bull')) {
     if (attacker.named('Tauros')) {
       type = 'Normal';
