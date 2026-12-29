@@ -641,7 +641,7 @@ var SETDEX_CHAMPIONS = {
     "BSS Reg M-C Focus Sash": {"level":50,"ability":"Weak Armor","item":"Focus Sash","nature":"Adamant","sps":{"hp":1,"at":32,"df":1,"sp":32},"moves":["Shadow Sneak","Poltergeist","Bitter Blade","Swords Dance"]}
   },
   "Bellibolt": {
-    "OU Defensive Pivot": {"ability":"Electromorphosis","item":"Sitrus Berry","nature":"Relaxed","sps":{"hp":31,"df":32,"sa":3},"moves":["Volt Switch","Muddy Water","Recover","Toxic"]},
+    "OU Defensive Pivot": {"ability":"Electromorphosis","item":"Sitrus Berry","nature":"Relaxed","sps":{"hp":31,"df":32,"sa":3},"moves":["Volt Switch","Muddy Water","Slack Off","Toxic"]},
     "BSS Reg M-C Special Wall": {"level":50,"ability":"Electromorphosis","item":"Sitrus Berry","nature":"Calm","sps":{"hp":29,"df":4,"sa":2,"sd":28,"sp":3},"moves":["Volt Switch","Parabolic Charge","Soak","Slack Off"]}
   },
   "Scovillain": {
