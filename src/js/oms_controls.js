@@ -6,7 +6,7 @@ var pokemonTiers;
 
 var CONVERSION_G9 = {
 	"lc": 30, "nfe": 30, "zu": 30, "zubl": 30, "(pu)": 30, "pu": 30, "publ": 25, "nu": 25, "nubl": 20, "ru": 20,
-	"rubl": 15, "uu": 15, "uubl": 0, "ou": 0, "(ou)": 0, "uber": 0, "illegal": 0, "unreleased": "0", "ag": 0, "cap": 0,
+	"rubl": 15, "uu": 15, "uubl": 0, "ou": 0, "(ou)": 0, "uber": 0, "illegal": 0, "unreleased": 0, "ag": 0, "cap": 0,
 	"cap lc": 30, "cap nfe": 30
 };
 var CONVERSION_PREG9 = {
