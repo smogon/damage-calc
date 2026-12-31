@@ -376,6 +376,43 @@ describe('calc', () => {
       });
     });
 
+    inGens([0, [8, 9]], ({gen, calculate, Pokemon, Move, Field}) => {
+      test(`Mimicry should change type depending on the terrain (gen ${gen})`, () => {
+        const stunfisk = Pokemon('Stunfisk-Galar', {ability: 'Mimicry'});
+        const terrains = [
+          {terrain: 'Electric', type: 'Electric'},
+          {terrain: 'Grassy', type: 'Grass'},
+          {terrain: 'Misty', type: 'Fairy'},
+          {terrain: 'Psychic', type: 'Psychic'},
+        ] as const;
+
+        for (const {terrain, type} of terrains) {
+          const field = Field({terrain});
+          const result = calculate(stunfisk, stunfisk, Move('Earthquake'), field);
+          expect(result.attacker.types).toEqual([type]);
+          expect(result.defender.types).toEqual([type]);
+          expect(result.desc()).toContain(`${type}-type Stunfisk-Galar Earthquake`);
+          expect(result.desc()).toContain(`vs. 0 HP / 0 Def ${type}-type Stunfisk-Galar`);
+        }
+
+        const result = calculate(stunfisk, stunfisk, Move('Earthquake'));
+        expect(result.attacker.types).toEqual(['Ground', 'Steel']);
+
+        // entry hazards hit before the type changes
+        const hazards = {defenderSide: {isSR: true}};
+        const shadowClaw = (terrain?: 'Misty') => calculate(
+          Pokemon('Garchomp'), stunfisk, Move('Shadow Claw'), Field({terrain, ...hazards})
+        ).kochance().text;
+        expect(shadowClaw('Misty')).toBe(shadowClaw());
+
+        // types set by hand are kept
+        const soaked = Pokemon('Stunfisk-Galar', {overrides: {types: ['Water', '' as any]}});
+        const soakedResult =
+          calculate(soaked, soaked, Move('Earthquake'), Field({terrain: 'Misty'}));
+        expect(soakedResult.attacker.types[0]).toBe('Water');
+      });
+    });
+
     inGens([7, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`Psychic Terrain (gen ${gen})`, () => {
         const field = Field({terrain: 'Psychic'});
@@ -2012,6 +2049,21 @@ describe('calc', () => {
           expect(snowResult.range()[0]).toEqual(noSnowResult.range()[0]);
           expect(snowResult.range()[1]).toEqual(noSnowResult.range()[1]);
         });
+      });
+
+      test('Mimicry should affect STAB and type effectiveness on terrain', () => {
+        const stunfisk = Pokemon('Stunfisk-Galar', {nature: 'Hardy', evs: {atk: 32}});
+        const skeledirge = Pokemon('Skeledirge', {nature: 'Hardy'});
+        const misty = Field({terrain: 'Misty'});
+        const earthquake = calculate(stunfisk, skeledirge, Move('Earthquake'), misty);
+        expect(earthquake.range()).toEqual([84, 100]);
+
+        const attacker = Pokemon('Kingambit');
+        const defender = Pokemon('Stunfisk-Galar');
+        const psychic = Field({terrain: 'Psychic'});
+        const lashOut = calculate(attacker, defender, Move('Lash Out'), psychic);
+        const neutral = calculate(attacker, defender, Move('Lash Out'));
+        expect(lashOut.range()[0]).toBeGreaterThan(neutral.range()[0] * 1.9);
       });
 
       test('items absent from the format should not crash the calc', () => {

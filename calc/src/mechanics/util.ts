@@ -205,6 +205,17 @@ export function checkForecast(pokemon: Pokemon, weather?: Weather) {
   }
 }
 
+export function checkMimicry(pokemon: Pokemon, terrain?: Terrain) {
+  if (!pokemon.hasAbility('Mimicry') || !terrain) return;
+  // Types which differ from the species' own were set by hand, so leave them
+  const species = pokemon.gen.species.get(pokemon.species.id);
+  if (species && pokemon.types.filter(Boolean).join() !== species.types.join()) return;
+  const types = {
+    Electric: 'Electric', Grassy: 'Grass', Misty: 'Fairy', Psychic: 'Psychic',
+  } as const;
+  pokemon.types = [types[terrain]];
+}
+
 export function checkItem(pokemon: Pokemon, magicRoomActive?: boolean) {
   // Pokemon with Klutz still get their speed dropped in generation 4
   if (pokemon.gen.num === 4 && pokemon.hasItem('Iron Ball')) return;

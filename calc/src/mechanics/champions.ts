@@ -20,6 +20,7 @@ import {
   checkInfiltrator,
   checkIntimidate,
   checkItem,
+  checkMimicry,
   checkMultihitBoost,
   checkRawStatChanges,
   checkSeedBoost,
@@ -52,6 +53,8 @@ export function calculateChampions(
   checkAirLock(defender, field);
   checkForecast(attacker, field.weather);
   checkForecast(defender, field.weather);
+  checkMimicry(attacker, field.terrain);
+  checkMimicry(defender, field.terrain);
   checkItem(attacker, field.isMagicRoom);
   checkItem(defender, field.isMagicRoom);
   checkRawStatChanges(attacker, field.attackerSide.isPowerTrick, field.isWonderRoom);
