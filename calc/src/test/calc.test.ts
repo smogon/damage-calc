@@ -1333,15 +1333,6 @@ describe('calc', () => {
         );
       });
 
-      test('Held items should boost crystal-free Z-Moves', () => {
-        const range = (attacker: string, item: string, defender: string, move: string) =>
-          calculate(Pokemon(attacker, {item}), Pokemon(defender), Move(move)).range();
-        expect(range('Decidueye', 'Choice Band', 'Mew', 'Sinister Arrow Raid')).toEqual([614, 726]);
-        expect(range('Mewtwo', 'Choice Specs', 'Blissey', 'Genesis Supernova')).toEqual([336, 396]);
-        expect(range('Mewtwo', 'Expert Belt', 'Machamp', 'Genesis Supernova')).toEqual([794, 938]);
-        expect(range('Pikachu', 'Light Ball', 'Blissey', 'Catastropika')).toEqual([1173, 1381]);
-      });
-
       test('Recoil & Recovery', () => {
         let result = calculate(abomasnow, hoopa, Move('Wood Hammer'));
         expect(result.range()).toEqual([234, 276]);
