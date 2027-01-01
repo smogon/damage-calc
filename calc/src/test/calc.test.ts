@@ -1020,6 +1020,16 @@ describe('calc', () => {
           'Gengar Surf vs. Vulpix through Light Screen: 108-128 (38.7 - 45.8%) -- guaranteed 3HKO'
         );
       });
+
+      test('High critical hit ratio moves', () => {
+        for (const move of ['Crabhammer', 'Karate Chop', 'Razor Leaf', 'Slash']) {
+          expect(Move(move).isCrit).toBe(true);
+        }
+        const result = calculate(Pokemon('Machamp'), Pokemon('Chansey'), Move('Karate Chop'));
+        expect(result.desc()).toBe(
+          'Machamp Karate Chop vs. Chansey on a critical hit: 231-272 (32.8 - 38.6%) -- 99.6% chance to 3HKO'
+        );
+      });
     });
   });
 
