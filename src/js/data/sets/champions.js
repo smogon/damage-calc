@@ -544,7 +544,8 @@ var SETDEX_CHAMPIONS = {
     "OU Showdown Usage": {"ability":"Disguise","item":"Red Card","nature":"Jolly","sps":{"hp":2,"at":32,"sp":32},"moves":["Play Rough","Shadow Sneak","Swords Dance","Shadow Claw"]}
   },
   "Kommo-o": {
-    "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Soundproof","item":"Leftovers","nature":"Modest","sps":{"df":8,"sa":29,"sp":29},"moves":["Clanging Scales","Aura Sphere","Clangorous Soul","Protect"]}
+    "VGC 2026 Reg M-C Setup Sweeper": {"level":50,"ability":"Soundproof","item":"Leftovers","nature":"Modest","sps":{"hp":16,"df":1,"sa":20,"sd":3,"sp":26},"moves":["Clanging Scales","Aura Sphere","Clangorous Soul","Protect"]},
+    "VGC 2026 Reg M-C All-Out Attacker": {"level":50,"ability":"Soundproof","item":"Life Orb","nature":"Modest","sps":{"hp":2,"sa":32,"sp":32},"moves":["Clanging Scales","Aura Sphere","Flamethrower","Protect"]}
   },
   "Rillaboom": {
     "OU Life Orb": {"ability":"Grassy Surge","item":"Life Orb","nature":"Adamant","sps":{"hp":2,"at":32,"sp":32},"moves":["Grassy Glide","Wood Hammer","Knock Off","U-turn"]},
