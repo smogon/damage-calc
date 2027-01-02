@@ -1478,6 +1478,16 @@ describe('calc', () => {
 
   describe('Gen 8', () => {
     inGen(8, ({calculate, Pokemon, Move, Field}) => {
+      test('Aura Wheel should be Dark-type for a Dynamaxed Morpeko-Hangry', () => {
+        const mew = Pokemon('Mew');
+        const maxAuraWheel = Move('Aura Wheel', {useMax: true});
+        const fullBelly = calculate(Pokemon('Morpeko', {isDynamaxed: true}), mew, maxAuraWheel);
+        expect(fullBelly.range()).toEqual([144, 171]);
+        const hangry = calculate(Pokemon('Morpeko-Hangry', {isDynamaxed: true}), mew, maxAuraWheel);
+        expect(hangry.range()).toEqual([288, 342]);
+        expect(hangry.desc()).toContain('(140 BP Dark)');
+      });
+
       test('Basic: Gengar vs. Chansey', () => {
         const result = calculate(
           Pokemon('Gengar', {
