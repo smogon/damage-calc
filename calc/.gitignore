@@ -7,3 +7,7 @@ coverage/
 Thumbs.db
 npm-debug.log
 .tsbuildinfo
+
+# copied from the root by prepack
+LICENSE
+README.md

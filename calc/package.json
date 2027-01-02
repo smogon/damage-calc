@@ -4,6 +4,10 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "unpkg": "dist/production.min.js",
+  "files": [
+    "dist",
+    "src"
+  ],
   "description": "Pokémon battle calculator",
   "repository": "github:smogon/damage-calc",
   "contributors": [
@@ -34,6 +38,7 @@
     "test": "jest",
     "coverage": "jest --coverage",
     "prepare": "npm run build",
+    "prepack": "cp ../LICENSE ../README.md .",
     "pretest": "npm run build",
     "posttest": "npm run lint"
   }
